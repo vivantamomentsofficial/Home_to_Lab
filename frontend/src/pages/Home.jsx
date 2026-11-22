@@ -827,7 +827,7 @@ const Home = () => {
             <div className="space-y-2 max-w-xl text-left">
               <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-blue-100 border border-blue-200 text-blue-700 text-[11px] font-bold uppercase tracking-wider">
                 <Code2 className="w-3.5 h-3.5 text-blue-600" />
-                <span>CloudVault ✕ OneCompiler Official Collaboration</span>
+                <span>CloudVault ✕ OneCompiler Free Code Studio</span>
               </div>
 
               <h2 className="text-xl sm:text-2xl font-black font-display text-slate-900 dark:text-white leading-tight">
@@ -1181,7 +1181,7 @@ const Home = () => {
               },
               {
                 q: 'How does the CloudVault ✕ OneCompiler Studio work?',
-                a: 'We collaborate with OneCompiler to provide an embedded in-browser IDE. It supports 60+ programming languages (C, C++, Java, Python, JavaScript, SQL, HTML/CSS) with interactive console and STDIN inputs, allowing you to run code without installing compilers on lab computers.'
+                a: 'CloudVault features an embedded in-browser IDE powered by OneCompiler. It supports 60+ programming languages (C, C++, Java, Python, JavaScript, SQL, HTML/CSS) with interactive console and STDIN inputs, allowing you to run code without installing compilers on lab computers.'
               },
               {
                 q: 'Are executable files (.exe, .bat, .cmd) allowed?',

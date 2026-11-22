@@ -45,9 +45,6 @@ import GlobalAnnouncementBanner from '../components/GlobalAnnouncementBanner';
 import { getFaFileIcon } from '../utils/faIcons';
 
 // Sub-components for modular architecture
-import FileGrid from '../components/dashboard/FileGrid';
-import SnippetEditor from '../components/dashboard/SnippetEditor';
-import ShareModal from '../components/dashboard/ShareModal';
 import StorageAnalytics from '../components/dashboard/StorageAnalytics';
 import PdfCanvasViewer from '../components/dashboard/PdfCanvasViewer';
 import AudioWaveformPlayer from '../components/dashboard/AudioWaveformPlayer';

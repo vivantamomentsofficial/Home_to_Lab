@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import emailjs from '@emailjs/browser';
 import { Mail, Send, MessageSquare, Clock, CheckCircle2 } from 'lucide-react';
 import { useToast } from '../context/ToastContext';
 import PublicNavbar from '../components/PublicNavbar';

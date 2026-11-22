@@ -60,13 +60,9 @@ const OneCompilerStudio = () => {
           </Link>
 
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-            {/* <span className="text-slate-400 font-bold text-xs select-none">✕</span> */}
             <div className="flex items-center gap-1.5 px-2 sm:px-2.5 py-1 rounded-xl bg-blue-50 border border-blue-200 text-blue-700 shadow-2xs">
               <Code2 className="w-3.5 h-3.5 text-blue-600" />
               <span className="font-bold text-xs tracking-tight text-slate-900">OneCompiler</span>
-              <span className="hidden md:inline-block px-1.5 py-0.2 rounded-full text-[9px] font-black uppercase tracking-wider bg-blue-100 text-blue-700">
-                Official Collab
-              </span>
             </div>
           </div>
         </div>

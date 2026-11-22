@@ -51,9 +51,6 @@ const PublicNavbar = () => {
           >
             <Code2 className="w-4.5 h-4.5 text-blue-500" />
             <span>Online Compiler</span>
-            <span className="text-[11px] font-black uppercase px-2 py-0.5 rounded-full bg-blue-100 text-blue-700 tracking-wide">
-              Collab
-            </span>
           </Link>
 
           <Link
@@ -166,9 +163,6 @@ const PublicNavbar = () => {
               >
                 <span className="flex items-center gap-2.5">
                   <Code2 className="w-4.5 h-4.5 text-blue-500" /> Online Compiler
-                </span>
-                <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-blue-100 text-blue-700">
-                  Collab
                 </span>
               </Link>
               <Link
