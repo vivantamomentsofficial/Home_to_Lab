@@ -153,6 +153,9 @@ async function runPrerender() {
     '/disclaimer',
     '/acceptable-use-policy',
     '/compiler',
+    '/pdf-tools',
+    '/lab-report',
+    '/image-tools',
     '/blog',
     ...BLOG_POSTS.map((post) => `/blog/${post.slug}`),
   ];

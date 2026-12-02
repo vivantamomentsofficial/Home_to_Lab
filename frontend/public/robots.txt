@@ -9,6 +9,9 @@ Allow: /disclaimer
 Allow: /acceptable-use-policy
 Allow: /blog
 Allow: /compiler
+Allow: /pdf-tools
+Allow: /lab-report
+Allow: /image-tools
 Disallow: /dashboard
 Disallow: /admin
 Disallow: /admin/login

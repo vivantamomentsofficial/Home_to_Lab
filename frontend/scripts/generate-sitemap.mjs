@@ -28,6 +28,9 @@ const staticRoutes = [
   { path: '/acceptable-use-policy', priority: '0.8', changefreq: 'monthly' },
   { path: '/blog', priority: '0.9', changefreq: 'daily' },
   { path: '/compiler', priority: '0.9', changefreq: 'weekly' },
+  { path: '/pdf-tools', priority: '0.9', changefreq: 'weekly' },
+  { path: '/lab-report', priority: '0.9', changefreq: 'weekly' },
+  { path: '/image-tools', priority: '0.9', changefreq: 'weekly' },
 ];
 
 const todayISO = new Date().toISOString().split('T')[0];

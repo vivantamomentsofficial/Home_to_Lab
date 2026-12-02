@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
-import { Shield, Code2 } from 'lucide-react';
+import { Shield, Code2, FileText, Image as ImageIcon, Sparkles } from 'lucide-react';
 
 const PublicFooter = () => {
   const [isCreatorOpen, setIsCreatorOpen] = useState(false);
@@ -24,21 +24,20 @@ const PublicFooter = () => {
 
   return (
     <footer className="w-full bg-white dark:bg-slate-950 border-t border-slate-200/80 dark:border-slate-800 relative z-20 mt-auto text-slate-600 dark:text-slate-300">
-      <div className="max-w-7xl mx-auto px-5 sm:px-6 py-10 sm:py-12">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-10">
-          
-          {/* Brand & Slogan Column */}
-          <div className="md:col-span-2 space-y-4">
-            <Link to="/" className="inline-flex items-center gap-3">
-              <div className="bg-sky-100 dark:bg-sky-500/15 w-10 h-10 rounded-xl flex items-center justify-center text-sky-600 dark:text-sky-300">
+      <div className="max-w-6xl mx-auto px-5 sm:px-6 py-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 mb-10">
+          {/* Brand Column */}
+          <div className="sm:col-span-2 lg:col-span-4 space-y-4">
+            <Link to="/" className="inline-flex items-center gap-2.5 group">
+              <div className="bg-sky-100 dark:bg-sky-500/15 w-9 h-9 rounded-lg flex items-center justify-center text-sky-600 dark:text-sky-300">
                 <Shield className="w-5 h-5 stroke-[2.2]" />
               </div>
-              <span className="font-bold text-2xl text-slate-900 dark:text-white tracking-tight font-display">
-                CloudVault
+              <span className="font-bold text-xl text-slate-900 dark:text-white tracking-tight font-display">
+                Cloud<span className="text-brand-primary">Vault</span>
               </span>
             </Link>
-            <p className="text-xs leading-relaxed text-slate-500 max-w-sm">
-              Secure, fast, and effortless temporary file sharing &amp; clipboard sync between home computers and college lab terminals. Free online compiler for C, C++, Java, Python, and SQL.
+            <p className="text-xs leading-relaxed text-slate-500 dark:text-slate-400 max-w-xs">
+              Fast, zero-login temporary file &amp; clipboard bridge between home laptops and college computer labs — with free browser-based PDF, Image, and Compiler utilities.
             </p>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-600 font-mono text-[11px] font-bold border border-emerald-500/20">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
@@ -46,39 +45,78 @@ const PublicFooter = () => {
             </div>
           </div>
 
-          {/* Quick Links Column */}
-          <div className="space-y-3">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white font-display">
-              Quick Navigation
+          {/* Student Tools Column */}
+          <div className="lg:col-span-3 space-y-3.5">
+            <h3 className="text-[11px] font-bold uppercase tracking-wider text-slate-900 dark:text-white font-display">
+              Student Tools
             </h3>
-            <ul className="space-y-2.5 text-xs font-medium">
+            <ul className="space-y-2.5 text-xs font-medium text-slate-600 dark:text-slate-400">
               <li>
-                <Link to="/" className="hover:text-brand-primary transition-colors flex items-center gap-1.5">
-                  Home (Lab File Transfer)
+                <Link
+                  to="/compiler"
+                  className="hover:text-brand-primary transition-colors inline-flex items-center gap-2"
+                  title="Free In-Browser Online Compiler & IDE"
+                >
+                  <Code2 className="w-3.5 h-3.5 text-slate-400" />
+                  <span>Online Compiler &amp; IDE</span>
                 </Link>
               </li>
               <li>
                 <Link
-                  to="/compiler"
-                  className="hover:text-blue-600 transition-colors flex items-center gap-1.5 font-bold text-blue-600"
-                  title="Free In-Browser Online Compiler & IDE"
+                  to="/pdf-tools"
+                  className="hover:text-brand-primary transition-colors inline-flex items-center gap-2"
+                  title="Free Client-Side PDF Merge, Split, Compress & Image to PDF"
                 >
-                  <Code2 className="w-3.5 h-3.5 text-blue-500" />
-                  <span>Free Online Compiler &amp; IDE</span>
+                  <FileText className="w-3.5 h-3.5 text-slate-400" />
+                  <span>PDF Studio (Merge &amp; Split)</span>
                 </Link>
               </li>
               <li>
-                <Link to="/blog" className="hover:text-brand-primary transition-colors flex items-center gap-1.5">
-                  Blog &amp; Practical Guides
+                <Link
+                  to="/image-tools"
+                  className="hover:text-brand-primary transition-colors inline-flex items-center gap-2"
+                  title="Compress Photo to Exact KB & Exam Resizer"
+                >
+                  <ImageIcon className="w-3.5 h-3.5 text-slate-400" />
+                  <span>Image Compressor &amp; Resizer</span>
                 </Link>
               </li>
               <li>
-                <Link to="/about" className="hover:text-brand-primary transition-colors flex items-center gap-1.5">
+                <Link
+                  to="/lab-report"
+                  className="hover:text-brand-primary transition-colors inline-flex items-center gap-2"
+                  title="Generate Submission-Ready A4 Lab Practical PDF"
+                >
+                  <Sparkles className="w-3.5 h-3.5 text-slate-400" />
+                  <span>Lab Report PDF Maker</span>
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Platform & Resources Column */}
+          <div className="lg:col-span-2 space-y-3.5">
+            <h3 className="text-[11px] font-bold uppercase tracking-wider text-slate-900 dark:text-white font-display">
+              Resources
+            </h3>
+            <ul className="space-y-2.5 text-xs font-medium text-slate-600 dark:text-slate-400">
+              <li>
+                <Link to="/" className="hover:text-brand-primary transition-colors">
+                  Lab File Transfer
+                </Link>
+              </li>
+              <li>
+                <Link to="/blog" className="hover:text-brand-primary transition-colors">
+                  Engineering Blog
+                </Link>
+              </li>
+              <li>
+                <Link to="/about" className="hover:text-brand-primary transition-colors">
                   About Us
                 </Link>
               </li>
               <li>
-                <Link to="/contact" className="hover:text-brand-primary transition-colors flex items-center gap-1.5">
+                <Link to="/contact" className="hover:text-brand-primary transition-colors">
                   Contact Support
                 </Link>
               </li>
@@ -86,11 +124,11 @@ const PublicFooter = () => {
           </div>
 
           {/* Legal & Compliance Column */}
-          <div className="space-y-3">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white font-display">
+          <div className="lg:col-span-3 space-y-3.5">
+            <h3 className="text-[11px] font-bold uppercase tracking-wider text-slate-900 dark:text-white font-display">
               Legal &amp; Policies
             </h3>
-            <ul className="space-y-2.5 text-xs font-medium">
+            <ul className="space-y-2.5 text-xs font-medium text-slate-600 dark:text-slate-400">
               <li>
                 <Link to="/privacy-policy" className="hover:text-brand-primary transition-colors">
                   Privacy Policy
@@ -113,29 +151,31 @@ const PublicFooter = () => {
               </li>
             </ul>
           </div>
-
         </div>
 
         {/* Bottom Copyright Bar */}
         <div className="pt-6 border-t border-slate-200/80 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
-          <p>© 2025–2026 CloudVault. Built by Aayush Parekh in Anand, Gujarat — made to replace pendrives in college computer labs.</p>
-          <div className="flex items-center gap-2 text-slate-500 text-xs">
+          <p>© 2025–2026 CloudVault (hometolab.in). Built by Aayush Parekh in Anand, Gujarat.</p>
+          <div className="flex items-center gap-3 text-xs">
             <button
               type="button"
               onClick={() => setIsCreatorOpen(true)}
-              className="font-medium text-slate-700 dark:text-slate-300 hover:text-brand-primary dark:hover:text-brand-primary transition-colors cursor-pointer"
+              className="font-semibold text-slate-700 dark:text-slate-300 hover:text-brand-primary transition-colors cursor-pointer"
               aria-haspopup="dialog"
               aria-label="About the creator"
             >
               Developer Info
             </button>
-            <span>•</span>
-            <Link to="/contact" className="hover:text-slate-800 dark:hover:text-slate-200 transition-colors">
+            <span className="text-slate-300 dark:text-slate-700">•</span>
+            <Link to="/contact" className="hover:text-brand-primary transition-colors font-medium">
               Support
+            </Link>
+            <span className="text-slate-300 dark:text-slate-700">•</span>
+            <Link to="/privacy-policy" className="hover:text-brand-primary transition-colors font-medium">
+              Privacy
             </Link>
           </div>
         </div>
-
       </div>
 
       {isCreatorOpen && createPortal(

@@ -28,6 +28,9 @@ const Blog = React.lazy(() => import('./pages/Blog'));
 const BlogPost = React.lazy(() => import('./pages/BlogPost'));
 const AcceptableUsePolicy = React.lazy(() => import('./pages/AcceptableUsePolicy'));
 const OneCompilerStudio = React.lazy(() => import('./pages/OneCompilerStudio'));
+const PdfTools = React.lazy(() => import('./pages/PdfTools'));
+const LabReportMaker = React.lazy(() => import('./pages/LabReportMaker'));
+const ImageTools = React.lazy(() => import('./pages/ImageTools'));
 
 const LoadingFallback = ({ message = "Loading CloudVault..." }) => (
   <div className="app-loader min-h-screen w-full flex flex-col items-center justify-center bg-brand-bg-light dark:bg-brand-bg-dark text-slate-800 dark:text-white px-4 font-sans select-none">
@@ -193,6 +196,9 @@ const AppContent = () => {
           <Route path="/blog/:slug" element={<BlogPost />} />
           <Route path="/compiler" element={<OneCompilerStudio />} />
           <Route path="/onecompiler" element={<OneCompilerStudio />} />
+          <Route path="/pdf-tools" element={<PdfTools />} />
+          <Route path="/lab-report" element={<LabReportMaker />} />
+          <Route path="/image-tools" element={<ImageTools />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
           <Route

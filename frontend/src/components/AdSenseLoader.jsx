@@ -17,6 +17,9 @@ const PUBLIC_PATHS = [
   '/acceptable-use-policy',
   '/blog',
   '/compiler',
+  '/pdf-tools',
+  '/lab-report',
+  '/image-tools',
 ];
 
 const ADSENSE_CLIENT_ID = 'ca-pub-4885884049874914';

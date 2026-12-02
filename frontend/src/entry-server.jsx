@@ -15,6 +15,9 @@ import AcceptableUsePolicy from './pages/AcceptableUsePolicy';
 import Blog from './pages/Blog';
 import BlogPost from './pages/BlogPost';
 import OneCompilerStudio from './pages/OneCompilerStudio';
+import PdfTools from './pages/PdfTools';
+import LabReportMaker from './pages/LabReportMaker';
+import ImageTools from './pages/ImageTools';
 
 export function renderRoute(url) {
   const seoCollector = {};
@@ -36,6 +39,9 @@ export function renderRoute(url) {
                 <Route path="/blog" element={<Blog />} />
                 <Route path="/blog/:slug" element={<BlogPost />} />
                 <Route path="/compiler" element={<OneCompilerStudio />} />
+                <Route path="/pdf-tools" element={<PdfTools />} />
+                <Route path="/lab-report" element={<LabReportMaker />} />
+                <Route path="/image-tools" element={<ImageTools />} />
               </Routes>
             </ToastProvider>
           </ThemeProvider>

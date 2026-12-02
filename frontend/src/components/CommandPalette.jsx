@@ -84,6 +84,27 @@ const CommandPalette = () => {
       perform: () => navigate('/compiler'),
     },
     {
+      id: 'pdf-tools',
+      label: 'CloudVault PDF Studio (Merge, Split, Compress & Image to PDF)',
+      category: 'Tools',
+      icon: FileText,
+      perform: () => navigate('/pdf-tools'),
+    },
+    {
+      id: 'image-tools',
+      label: 'Image Compressor & Exam-Form Resizer (<50KB / Passport / Signature)',
+      category: 'Tools',
+      icon: FileText,
+      perform: () => navigate('/image-tools'),
+    },
+    {
+      id: 'lab-report',
+      label: 'Lab Practical Report PDF Maker (Code + Output to A4 PDF)',
+      category: 'Tools',
+      icon: Terminal,
+      perform: () => navigate('/lab-report'),
+    },
+    {
       id: 'trash',
       label: 'Open Trash & Recycle Bin',
       category: 'Vault',
