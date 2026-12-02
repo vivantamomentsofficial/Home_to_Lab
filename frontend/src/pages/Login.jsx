@@ -6,6 +6,7 @@ import { useToast } from '../context/ToastContext';
 import { ShieldAlert, ArrowLeft, Mail, Sun, Moon, Shield, Lock, Eye, EyeOff, ShieldCheck } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 import AnimatedBackground from '../components/AnimatedBackground';
+import SEO from '../components/SEO';
 
 const Login = () => {
   const { login, supabase, user } = useAuth();
@@ -235,6 +236,12 @@ const Login = () => {
 
   return (
     <div className="auth-page relative min-h-[100dvh] flex flex-col justify-center items-center py-4 px-3 sm:px-6 bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 overflow-x-hidden">
+      <SEO
+        title="Sign In - CloudVault (Home to Lab)"
+        description="Sign in to your CloudVault student account to access your personal cloud vault and clipboard sync."
+        canonical="https://www.hometolab.in/login"
+        robots="noindex, nofollow"
+      />
       {/* Dynamic Animated Ambient Background */}
       <AnimatedBackground />
 
@@ -376,11 +383,19 @@ const Login = () => {
               </div>
 
               {/* hCaptcha Widget */}
-              <div 
-                ref={turnstileRef}
-                className="h-captcha flex justify-center mb-4" 
-                data-sitekey={import.meta.env.VITE_HCAPTCHA_SITEKEY || "719e93c2-4358-4bfa-810e-fe50c19eebba"}
-              ></div>
+              <div className="flex justify-center mb-4 min-h-[78px]">
+                <HCaptcha
+                  ref={captchaRef}
+                  sitekey={import.meta.env.VITE_HCAPTCHA_SITEKEY || "719e93c2-4358-4bfa-810e-fe50c19eebba"}
+                  onVerify={(token) => setCaptchaToken(token)}
+                  onExpire={() => setCaptchaToken('')}
+                  onError={(err) => {
+                    console.error('hCaptcha error:', err);
+                    setCaptchaToken('');
+                  }}
+                  theme={theme === 'dark' ? 'dark' : 'light'}
+                />
+              </div>
 
               <button
                 type="submit"

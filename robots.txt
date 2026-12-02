@@ -6,9 +6,9 @@ Allow: /contact
 Allow: /privacy-policy
 Allow: /terms
 Allow: /disclaimer
+Allow: /acceptable-use-policy
 Allow: /blog
-Allow: /login
-Allow: /register
+Allow: /compiler
 Disallow: /dashboard
 Disallow: /admin
 Disallow: /admin/login

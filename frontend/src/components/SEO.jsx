@@ -1,6 +1,27 @@
-import { useEffect } from 'react';
+import React, { createContext, useContext, useEffect } from 'react';
 
-const SEO = ({ title, description, canonical, keywords, jsonLd }) => {
+const SEOCollectorContext = createContext(null);
+
+export const SEOProvider = ({ collector, children }) => (
+  <SEOCollectorContext.Provider value={collector}>
+    {children}
+  </SEOCollectorContext.Provider>
+);
+
+const DEFAULT_ROBOTS = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
+
+const SEO = ({ title, description, canonical, keywords, jsonLd, robots }) => {
+  const collector = useContext(SEOCollectorContext);
+
+  if (collector) {
+    if (title) collector.title = title;
+    if (description) collector.description = description;
+    if (canonical) collector.canonical = canonical;
+    if (keywords) collector.keywords = keywords;
+    if (robots) collector.robots = robots;
+    if (jsonLd) collector.jsonLd = jsonLd;
+  }
+
   useEffect(() => {
     // Document Title
     if (title) {
@@ -21,10 +42,10 @@ const SEO = ({ title, description, canonical, keywords, jsonLd }) => {
       }
       metaDesc.content = description;
 
-      let ogDesc = document.querySelector('meta[property="og:description"]');
+      const ogDesc = document.querySelector('meta[property="og:description"]');
       if (ogDesc) ogDesc.content = description;
 
-      let twitterDesc = document.querySelector('meta[name="twitter:description"]');
+      const twitterDesc = document.querySelector('meta[name="twitter:description"]');
       if (twitterDesc) twitterDesc.content = description;
     }
 
@@ -39,6 +60,15 @@ const SEO = ({ title, description, canonical, keywords, jsonLd }) => {
       metaKw.content = keywords;
     }
 
+    // Meta Robots
+    let metaRobots = document.querySelector('meta[name="robots"]');
+    if (!metaRobots) {
+      metaRobots = document.createElement('meta');
+      metaRobots.name = 'robots';
+      document.head.appendChild(metaRobots);
+    }
+    metaRobots.content = robots || DEFAULT_ROBOTS;
+
     // Canonical Link & OpenGraph URL
     const currentUrl = canonical || `https://www.hometolab.in${window.location.pathname}`;
     let canonicalLink = document.querySelector('link[rel="canonical"]');
@@ -49,10 +79,10 @@ const SEO = ({ title, description, canonical, keywords, jsonLd }) => {
     }
     canonicalLink.href = currentUrl;
 
-    let ogUrl = document.querySelector('meta[property="og:url"]');
+    const ogUrl = document.querySelector('meta[property="og:url"]');
     if (ogUrl) ogUrl.content = currentUrl;
 
-    let twitterUrl = document.querySelector('meta[name="twitter:url"]');
+    const twitterUrl = document.querySelector('meta[name="twitter:url"]');
     if (twitterUrl) twitterUrl.content = currentUrl;
 
     // JSON-LD Structured Data
@@ -66,8 +96,7 @@ const SEO = ({ title, description, canonical, keywords, jsonLd }) => {
       }
       scriptTag.textContent = JSON.stringify(jsonLd);
     }
-
-  }, [title, description, canonical, keywords, jsonLd]);
+  }, [title, description, canonical, keywords, jsonLd, robots]);
 
   return null;
 };

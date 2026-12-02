@@ -58,7 +58,7 @@ const GlobalDropzone = ({ onFileDrop }) => {
           }
           navigate('/');
           setTimeout(() => {
-            document.getElementById('code-input-section')?.scrollIntoView({ behavior: 'smooth' });
+            document.getElementById('retrieve-section')?.scrollIntoView({ behavior: 'smooth' });
           }, 200);
         }
       }

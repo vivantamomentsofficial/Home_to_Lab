@@ -6,6 +6,7 @@ import { useToast } from '../context/ToastContext';
 import { useTheme } from '../context/ThemeContext';
 import { ArrowLeft, Sun, Moon, Shield, User, GraduationCap, Mail, Lock, Eye, EyeOff } from 'lucide-react';
 import AnimatedBackground from '../components/AnimatedBackground';
+import SEO from '../components/SEO';
 
 const Register = () => {
   const { register, user } = useAuth();
@@ -112,6 +113,12 @@ const Register = () => {
 
   return (
     <div className="auth-page relative min-h-[100dvh] flex flex-col justify-center items-center py-4 px-3 sm:px-6 bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 overflow-x-hidden">
+      <SEO
+        title="Create Student Account - CloudVault (Home to Lab)"
+        description="Create a free CloudVault student account with 100MB cloud storage and cross-device clipboard sync."
+        canonical="https://www.hometolab.in/register"
+        robots="noindex, nofollow"
+      />
       {/* Dynamic Animated Ambient Background */}
       <AnimatedBackground />
 

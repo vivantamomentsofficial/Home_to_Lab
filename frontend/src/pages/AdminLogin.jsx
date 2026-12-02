@@ -4,6 +4,7 @@ import HCaptcha from '@hcaptcha/react-hcaptcha';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { useTheme } from '../context/ThemeContext';
+import SEO from '../components/SEO';
 
 const AdminLogin = () => {
   const { login, user } = useAuth();
@@ -64,6 +65,12 @@ const AdminLogin = () => {
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-brand-bg-light dark:bg-brand-bg-dark text-slate-800 dark:text-white p-4 relative overflow-hidden transition-colors duration-300 font-sans">
+      <SEO
+        title="Admin Login - CloudVault"
+        description="Administrative authentication portal."
+        canonical="https://www.hometolab.in/admin/login"
+        robots="noindex, nofollow"
+      />
       
       {/* Background Graphic Orbs */}
       <div className="glow-orb glow-orb-primary opacity-20"></div>

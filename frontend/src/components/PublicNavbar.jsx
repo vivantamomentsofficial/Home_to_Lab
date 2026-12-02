@@ -16,7 +16,7 @@ const PublicNavbar = () => {
   return (
     <>
       {/* Clean Full-Width Header with Exact Original Round Logo & Enlarged Clear Navigation */}
-      <header className="public-navbar fixed top-3 sm:top-4 left-3 right-3 sm:left-6 sm:right-6 lg:left-[6%] lg:right-[6%] px-4 sm:px-6 py-3 flex items-center justify-between z-50 bg-white/95 dark:bg-slate-950/95 border border-slate-200/80 dark:border-slate-800 shadow-lg shadow-slate-900/5 dark:shadow-black/20 rounded-2xl">
+      <header className="public-navbar fixed top-3 sm:top-4 left-3 right-3 sm:left-6 sm:right-6 lg:left-[6%] lg:right-[6%] px-4 sm:px-6 py-2.5 flex items-center justify-between z-50 bg-white/95 dark:bg-slate-950/95 border border-slate-200/90 dark:border-slate-800/90 shadow-xs rounded-xl">
         
         {/* Exact Original Brand Logo (Matching Image 3: Round Light-Blue Circle + Shield + Single CloudVault text) */}
         <Link to="/" className="flex items-center gap-3 group cursor-pointer shrink-0">

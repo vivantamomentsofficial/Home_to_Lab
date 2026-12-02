@@ -118,19 +118,21 @@ const PublicFooter = () => {
 
         {/* Bottom Copyright Bar */}
         <div className="pt-6 border-t border-slate-200/80 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
-          <p>© 2025–2026 CloudVault. Home to Lab Bridge. All rights reserved.</p>
-          <div className="flex items-center gap-1 text-slate-500 text-xs">
-            <span>Made by</span>
+          <p>© 2025–2026 CloudVault. Built by Aayush Parekh in Anand, Gujarat — made to replace pendrives in college computer labs.</p>
+          <div className="flex items-center gap-2 text-slate-500 text-xs">
             <button
               type="button"
               onClick={() => setIsCreatorOpen(true)}
-              className="creator-link font-semibold text-slate-700 dark:text-slate-200"
+              className="font-medium text-slate-700 dark:text-slate-300 hover:text-brand-primary dark:hover:text-brand-primary transition-colors cursor-pointer"
               aria-haspopup="dialog"
-              aria-label="Learn more about Aayush Parekh"
+              aria-label="About the creator"
             >
-              Aayush Parekh
+              Developer Info
             </button>
-            <i className="fa-solid fa-heart text-red-500 text-sm ml-0.5" aria-hidden="true"></i>
+            <span>•</span>
+            <Link to="/contact" className="hover:text-slate-800 dark:hover:text-slate-200 transition-colors">
+              Support
+            </Link>
           </div>
         </div>
 

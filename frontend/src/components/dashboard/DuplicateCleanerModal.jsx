@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { X, Trash2, Copy, CheckCircle, AlertTriangle, ShieldCheck, Sparkles, Filter, RefreshCw, FileText } from 'lucide-react';
 
 const formatBytes = (bytes, decimals = 2) => {
@@ -75,7 +75,7 @@ const DuplicateCleanerModal = ({ isOpen, onClose, files = [], onDeleteDuplicates
   }, [files]);
 
   // Update selected IDs when duplicate groups or strategy change
-  useMemo(() => {
+  useEffect(() => {
     const toSelect = new Set();
     duplicateGroups.forEach(group => {
       const sorted = group.files;
@@ -93,6 +93,17 @@ const DuplicateCleanerModal = ({ isOpen, onClose, files = [], onDeleteDuplicates
     });
     setSelectedIds(toSelect);
   }, [duplicateGroups, strategy]);
+
+  // Calculate potential storage savings (called unconditionally before early return)
+  const totalReclaimableBytes = useMemo(() => {
+    let bytes = 0;
+    files.forEach(f => {
+      if (selectedIds.has(f.id)) {
+        bytes += (f.size || 0);
+      }
+    });
+    return bytes;
+  }, [files, selectedIds]);
 
   if (!isOpen) return null;
 
@@ -120,17 +131,6 @@ const DuplicateCleanerModal = ({ isOpen, onClose, files = [], onDeleteDuplicates
   const handleDeselectAll = () => {
     setSelectedIds(new Set());
   };
-
-  // Calculate potential storage savings
-  const totalReclaimableBytes = useMemo(() => {
-    let bytes = 0;
-    files.forEach(f => {
-      if (selectedIds.has(f.id)) {
-        bytes += (f.size || 0);
-      }
-    });
-    return bytes;
-  }, [files, selectedIds]);
 
   const handleConfirmClean = async () => {
     if (selectedIds.size === 0) return;

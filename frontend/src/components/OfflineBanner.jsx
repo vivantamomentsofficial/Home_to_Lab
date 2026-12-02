@@ -2,29 +2,35 @@ import React, { useState, useEffect } from 'react';
 import { WifiOff, Wifi } from 'lucide-react';
 
 const OfflineBanner = () => {
-  const [isOffline, setIsOffline] = useState(!navigator.onLine);
-  const [visible, setVisible] = useState(!navigator.onLine);
-  const [justCameBack, setJustCameBack] = useState(false);
+  const [isOffline, setIsOffline] = useState(false);
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const handleOffline = () => {
+    const initialOffline = typeof navigator !== 'undefined' && navigator.onLine === false;
+    if (initialOffline) {
       setIsOffline(true);
       setVisible(true);
-      setJustCameBack(false);
+    }
+
+    let timeoutId = null;
+
+    const handleOffline = () => {
+      if (timeoutId) clearTimeout(timeoutId);
+      setIsOffline(true);
+      setVisible(true);
     };
 
     const handleOnline = () => {
       setIsOffline(false);
-      setJustCameBack(true);
-      setTimeout(() => {
+      timeoutId = setTimeout(() => {
         setVisible(false);
-        setJustCameBack(false);
       }, 2500);
     };
 
     window.addEventListener('offline', handleOffline);
     window.addEventListener('online', handleOnline);
     return () => {
+      if (timeoutId) clearTimeout(timeoutId);
       window.removeEventListener('offline', handleOffline);
       window.removeEventListener('online', handleOnline);
     };
@@ -42,7 +48,6 @@ const OfflineBanner = () => {
       {/* Banner card */}
       <div className="fixed top-4 left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-sm z-[9999] animate-scale-up">
         <div className="glass-card shadow-2xl overflow-hidden">
-          
           {/* Status strip */}
           <div
             className={`h-[3px] w-full ${

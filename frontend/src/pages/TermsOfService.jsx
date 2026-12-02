@@ -13,23 +13,19 @@ const TermsOfService = () => {
   return (
     <div className="min-h-screen flex flex-col bg-brand-bg-light dark:bg-brand-bg-dark text-slate-800 dark:text-slate-200 font-sans relative overflow-x-hidden transition-colors duration-300">
       <SEO 
-        title="Terms of Service - CloudVault (Home to Lab)" 
-        description="Terms of Service for CloudVault (hometolab.in) - detailing conditions of use, user responsibilities, and service availability." 
+        title="Terms of Service - Hometolab.in (CloudVault)" 
+        description="Terms of Service for Hometolab.in (CloudVault) - detailing conditions of use, user responsibilities, and service availability." 
         keywords="hometolab terms, cloudvault terms of service, terms of use" 
         canonical="https://www.hometolab.in/terms" 
       />
       <PublicNavbar />
 
       <main className="max-w-4xl mx-auto px-4 sm:px-6 py-12 pt-28 sm:pt-36 relative z-10 flex-1 w-full">
-        <div className="glass-card p-6 sm:p-12 shadow-2xl space-y-8 animate-scale-up border-slate-200/80 dark:border-slate-800">
+        <div className="p-6 sm:p-10 rounded-2xl bg-white/95 dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800 shadow-sm space-y-8 animate-scale-up">
           
           {/* Title Header */}
-          <div className="border-b border-slate-200 dark:border-slate-800 pb-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-primary/10 text-brand-primary text-xs font-bold uppercase tracking-wider mb-3">
-              <FileText className="w-3.5 h-3.5" />
-              Legal Terms
-            </div>
-            <h1 className="text-3xl md:text-4xl font-extrabold font-display text-slate-800 dark:text-white tracking-tight">
+          <div className="border-b border-slate-200/90 dark:border-slate-800 pb-6">
+            <h1 className="text-2xl sm:text-3xl font-extrabold font-display text-slate-900 dark:text-white tracking-tight">
               Terms of Service
             </h1>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-2">

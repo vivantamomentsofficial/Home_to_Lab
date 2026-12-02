@@ -15,7 +15,7 @@ const AcceptableUsePolicy = () => {
         title="Acceptable Use Policy - CloudVault (Home to Lab)" 
         description="Acceptable Use Policy for CloudVault (hometolab.in) - outlining guidelines for acceptable content, security, and usage." 
         keywords="hometolab acceptable use policy, cloudvault policy" 
-        canonical="https://www.hometolab.in/acceptable-use" 
+        canonical="https://www.hometolab.in/acceptable-use-policy" 
       />
       <PublicNavbar />
 

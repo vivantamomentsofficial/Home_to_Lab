@@ -269,7 +269,7 @@ export const BLOG_POSTS = [
       ## The "Home to Lab" Workflow Transformation
 
       ### Step 1: Prepare at Home
-      Beforeheading to college, upload your starter code templates, datasets, or reference PDFs onto **CloudVault** (\`hometolab.in\`).
+      Before heading to college, upload your starter code templates, datasets, or reference PDFs onto **CloudVault** (\`hometolab.in\`).
 
       ### Step 2: One-Click Fetch at Lab
       When seated at your assigned computer lab workstation:
@@ -300,7 +300,7 @@ export const BLOG_POSTS = [
     title: 'How to Send Files to a College Lab Computer Without a USB Drive',
     subtitle: 'A step-by-step practical guide for students to transfer assignment code, PDFs, and lab manuals safely across campus workstations.',
     category: 'Guides & Tutorials',
-    date: 'September 20, 2026',
+    date: 'September 22, 2026',
     readTime: '7 min read',
     author: 'Aayush Parekh',
     authorRole: 'Platform Architect & Developer',
@@ -316,7 +316,7 @@ export const BLOG_POSTS = [
 
       ## Method 1: No-Login Quick Send via 6-Digit Access Codes (Recommended)
 
-      The fastest and safest way to move files from your personal laptop or smartphone to a public lab computer is by using a transient, no-login file transfer service like **CloudVault Quick Send** (/blog/send-files-without-sign-up-5-methods-compared).
+      The fastest and safest way to move files from your personal laptop or smartphone to a public lab computer is by using a transient, no-login file transfer service like [CloudVault Quick Send](/blog/send-files-without-sign-up-5-methods-compared).
 
       ### How Quick Send Works:
       1. **Open CloudVault on Your Phone or Laptop**: Visit \`https://www.hometolab.in\` and select the **Send (No Login)** tab.
@@ -331,7 +331,7 @@ export const BLOG_POSTS = [
 
       ## Method 2: Online Clipboard for Code Snippets & Commands
 
-      When you only need to move terminal commands, SQL scripts, or source code functions (rather than binary files), an **Online Clipboard** (/blog/online-clipboard-copy-text-code-between-computers-instantly) is even faster.
+      When you only need to move terminal commands, SQL scripts, or source code functions (rather than binary files), an [Online Clipboard](/blog/online-clipboard-copy-text-code-between-computers-instantly) is even faster.
 
       Instead of typing out long lines of code manually from your phone screen onto the lab terminal:
       - Paste the code into CloudVault Quick Send (Text mode).
@@ -378,7 +378,7 @@ export const BLOG_POSTS = [
     title: 'Online Clipboard: Copy Text and Code Between Two Computers Instantly',
     subtitle: 'How an online text clipboard eliminates manual typing, email clutter, and chat app logins in computer lab practicals.',
     category: 'Productivity',
-    date: 'September 20, 2026',
+    date: 'September 25, 2026',
     readTime: '6 min read',
     author: 'Aayush Parekh',
     authorRole: 'Platform Architect & Developer',
@@ -435,7 +435,7 @@ export const BLOG_POSTS = [
       CloudVault Quick Send supports text snippets up to 100 KB, which accommodates several thousand lines of source code or notes.
 
       ### Can I protect sensitive code snippets with a passphrase?
-      Yes! Registered CloudVault users can save encrypted notes in their dashboard using client-side passphrase encryption (/blog/protecting-code-notes-public-terminals).
+      Yes! Registered CloudVault users can save encrypted notes in their dashboard using [client-side passphrase encryption](/blog/protecting-code-notes-public-terminals).
 
       ### Does the online clipboard work on mobile browsers?
       Yes, CloudVault is fully responsive and works smoothly on mobile Safari, Chrome, and desktop browsers.
@@ -452,7 +452,7 @@ export const BLOG_POSTS = [
     title: 'How to Transfer Code Between Computers Without Logging In',
     subtitle: 'Protect your GitHub, email, and cloud storage credentials while sharing Python, Java, C++, and Web code scripts.',
     category: 'Cybersecurity',
-    date: 'September 20, 2026',
+    date: 'September 28, 2026',
     readTime: '7 min read',
     author: 'Aayush Parekh',
     authorRole: 'Platform Architect & Developer',
@@ -467,7 +467,7 @@ export const BLOG_POSTS = [
       - **Browser Credential Caching**: Clicking "Remember Me" or allowing Chrome/Edge to save passwords leaves active credentials accessible to future lab users.
       - **Unclosed Browser Sessions**: Leaving a computer quickly when lab time ends can leave GitHub or email tabs open for session hijacking.
 
-      To maintain high cybersecurity hygiene (/blog/public-computer-safety-checklist-logout-leave-no-traces), developers should avoid logging into primary accounts on public machines whenever possible.
+      To maintain high [cybersecurity hygiene](/blog/public-computer-safety-checklist-logout-leave-no-traces), developers should avoid logging into primary accounts on public machines whenever possible.
 
       ---
 
@@ -523,7 +523,7 @@ export const BLOG_POSTS = [
     title: 'Send Files Without Sign-Up: 5 Methods Compared',
     subtitle: 'A detailed breakdown comparing Emailing Yourself, WhatsApp Web, Google Drive, USB Drives, and Home to Lab Quick Send.',
     category: 'Productivity',
-    date: 'September 20, 2026',
+    date: 'October 02, 2026',
     readTime: '8 min read',
     author: 'Aayush Parekh',
     authorRole: 'Platform Architect & Developer',
@@ -565,7 +565,7 @@ export const BLOG_POSTS = [
 
       ### 4. Physical USB Flash Drives
       - **Pros**: Works offline without internet connectivity.
-      - **Cons**: Misplaced easily in lab rooms (/blog/why-usb-drives-are-risky-shared-computers). High risk of catching autorun malware from infected lab PCs and transferring it to your home laptop.
+      - **Cons**: [Misplaced easily in lab rooms](/blog/why-usb-drives-are-risky-shared-computers). High risk of catching autorun malware from infected lab PCs and transferring it to your home laptop.
 
       ### 5. Home to Lab (CloudVault Quick Send)
       - **Pros**: Designed specifically for public lab workstations. Zero sign-up or login required on either device. 6-digit access codes transfer files in seconds with automatic expiration.
@@ -594,7 +594,7 @@ export const BLOG_POSTS = [
     title: 'How to Share a File From Phone to PC With a QR Code',
     subtitle: 'Seamless mobile-to-desktop transfer workflows for lab reports, project photos, and assignment code.',
     category: 'Guides & Tutorials',
-    date: 'September 20, 2026',
+    date: 'October 06, 2026',
     readTime: '6 min read',
     author: 'Aayush Parekh',
     authorRole: 'Platform Architect & Developer',
@@ -652,7 +652,7 @@ export const BLOG_POSTS = [
     title: 'Temporary File Sharing Explained: Expiring Links and Codes',
     subtitle: 'Why time-bound file links and single-use codes are essential for short-term campus and developer file handoffs.',
     category: 'Security',
-    date: 'September 20, 2026',
+    date: 'October 10, 2026',
     readTime: '7 min read',
     author: 'Aayush Parekh',
     authorRole: 'Platform Architect & Developer',
@@ -715,7 +715,7 @@ export const BLOG_POSTS = [
     title: 'Practical Exam Day Checklist: Files, Code and Backups',
     subtitle: 'The ultimate prep list for CS and IT students to avoid exam panic, lost code scripts, and terminal setup errors.',
     category: 'Guides & Tutorials',
-    date: 'September 20, 2026',
+    date: 'October 18, 2026',
     readTime: '8 min read',
     author: 'Aayush Parekh',
     authorRole: 'Platform Architect & Developer',
@@ -733,7 +733,7 @@ export const BLOG_POSTS = [
 
       ### 1. Pre-Exam Preparation (Night Before)
       - [ ] **Organize Starter Code**: Review key algorithm implementations (Data Structures, SQL queries, OOP patterns) and organize reference snippets.
-      - [ ] **Prepare No-Login Quick Shares**: Upload reference code templates or cheat sheets to CloudVault Quick Send (/blog/online-clipboard-copy-text-code-between-computers-instantly) so you can fetch them instantly without logging into email on exam PCs.
+      - [ ] **Prepare No-Login Quick Shares**: Upload reference code templates or cheat sheets to [CloudVault Quick Send](/blog/online-clipboard-copy-text-code-between-computers-instantly) so you can fetch them instantly without logging into email on exam PCs.
       - [ ] **Verify File Formats**: Ensure project files are saved in standard extension formats (\`.py\`, \`.java\`, \`.cpp\`, \`.sql\`, \`.zip\`).
 
       ### 2. Arrival & Station Setup (First 5 Minutes)
@@ -748,7 +748,7 @@ export const BLOG_POSTS = [
       ### 4. Wrap-Up & Submission (Final 10 Minutes)
       - [ ] **Compress Working Files**: Zip your final source files into a structured archive named with your roll number (e.g., \`CS101_Roll104_Exam.zip\`).
       - [ ] **Upload Backup Copy**: Upload a backup of your final submission to CloudVault Quick Send or your personal Vault so you have proof of completion.
-      - [ ] **Clean Up Workspace**: Follow public computer safety guidelines (/blog/public-computer-safety-checklist-logout-leave-no-traces) to delete working files from the shared terminal before leaving.
+      - [ ] **Clean Up Workspace**: Follow [public computer safety guidelines](/blog/public-computer-safety-checklist-logout-leave-no-traces) to delete working files from the shared terminal before leaving.
 
       ---
 
@@ -769,7 +769,7 @@ export const BLOG_POSTS = [
     title: 'Public Computer Safety Checklist: How to Log Out and Leave No Traces',
     subtitle: 'Essential steps to wipe browser history, download caches, and session cookies on shared library and lab terminals.',
     category: 'Cybersecurity',
-    date: 'September 20, 2026',
+    date: 'November 04, 2026',
     readTime: '7 min read',
     author: 'Aayush Parekh',
     authorRole: 'Platform Architect & Developer',
@@ -779,7 +779,7 @@ export const BLOG_POSTS = [
 
       In college computer labs, library workstations, and campus print shops, terminals are shared by dozens of students every day. When you finish your work and stand up to leave, leaving your digital footprint behind poses significant cybersecurity risks:
       - **Account Impersonation**: Active browser sessions for email, college portals, or GitHub allow subsequent users to send messages or alter data under your identity.
-      - **Code & Assignment Theft**: Leaving solution files in the \`Downloads\` folder or Recycle Bin makes it easy for other students to copy your work and risk plagiarism penalties (/blog/protecting-code-notes-public-terminals).
+      - **Code & Assignment Theft**: Leaving solution files in the \`Downloads\` folder or Recycle Bin makes it easy for other students to copy your work and risk [plagiarism penalties](/blog/protecting-code-notes-public-terminals).
       - **Exposed Personal Data**: Saved passwords or autofill forms can leak phone numbers, addresses, or credentials.
 
       ---

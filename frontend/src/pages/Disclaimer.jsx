@@ -1,6 +1,5 @@
 import React, { useEffect } from 'react';
-import { Link } from 'react-router-dom';
-import { AlertTriangle, ExternalLink } from 'lucide-react';
+import { ExternalLink } from 'lucide-react';
 import PublicNavbar from '../components/PublicNavbar';
 import PublicFooter from '../components/PublicFooter';
 import SEO from '../components/SEO';
@@ -13,8 +12,8 @@ const Disclaimer = () => {
   return (
     <div className="min-h-screen flex flex-col bg-brand-bg-light dark:bg-brand-bg-dark text-slate-800 dark:text-slate-200 font-sans relative overflow-x-hidden transition-colors duration-300">
       <SEO 
-        title="Disclaimer - CloudVault (Home to Lab)" 
-        description="Disclaimer for CloudVault (hometolab.in) - regarding temporary file storage, liability, and third-party services." 
+        title="Disclaimer - Hometolab.in (CloudVault)" 
+        description="Disclaimer for Hometolab.in (CloudVault) - regarding temporary file storage, liability, and third-party services." 
         keywords="hometolab disclaimer, cloudvault disclaimer" 
         canonical="https://www.hometolab.in/disclaimer" 
       />
@@ -22,25 +21,21 @@ const Disclaimer = () => {
 
       {/* Main Content */}
       <main className="max-w-4xl mx-auto px-4 sm:px-6 py-12 pt-28 sm:pt-36 relative z-10 flex-1 w-full">
-        <div className="glass-card p-6 sm:p-12 shadow-2xl space-y-8 animate-scale-up border-slate-200/80 dark:border-slate-800">
+        <div className="p-6 sm:p-10 rounded-2xl bg-white/95 dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800 shadow-sm space-y-8 animate-scale-up">
           
           {/* Title Header */}
-          <div className="border-b border-slate-200 dark:border-slate-800 pb-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 text-xs font-bold uppercase tracking-wider mb-3">
-              <AlertTriangle className="w-3.5 h-3.5" />
-              Legal &amp; Policy Notice
-            </div>
-            <h1 className="text-3xl md:text-4xl font-extrabold font-display text-slate-800 dark:text-white tracking-tight">
+          <div className="border-b border-slate-200/90 dark:border-slate-800 pb-6">
+            <h1 className="text-2xl sm:text-3xl font-extrabold font-display text-slate-900 dark:text-white tracking-tight">
               Website Disclaimer
             </h1>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-2">
-              Effective Date: September 4, 2026 | Last Updated: September 12, 2026
+              Effective Date: September 4, 2026 | Last Updated: December 2, 2026
             </p>
           </div>
 
           <div className="space-y-6 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-sans">
             <p>
-              The information and services provided on <strong>CloudVault</strong> (available at <code className="text-brand-primary font-mono text-xs bg-brand-primary/10 px-1.5 py-0.5 rounded">https://hometolab.in</code>) are for general educational, personal student file storage, and transient clipboard synchronization purposes only.
+              The information and services provided on <strong>CloudVault</strong> (available at <code className="text-brand-primary font-mono text-xs bg-brand-primary/10 px-1.5 py-0.5 rounded">https://www.hometolab.in</code>) are for general educational, personal student file storage, and transient clipboard synchronization purposes only.
             </p>
 
             {/* Section 1 */}

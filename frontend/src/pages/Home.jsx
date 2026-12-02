@@ -8,11 +8,11 @@ import { useTheme } from '../context/ThemeContext';
 import { sanitizeInput } from '../utils/sanitize';
 import { checkBlockedExtension } from '../utils/fileSecurity';
 import {
-  Shield, Sparkles, ArrowRight, DownloadCloud, Download, Plus, Folder,
-  FileCode, Archive, FileText, Clipboard, ChevronDown, MessageSquare, Send, X,
-  FileCheck, AlertTriangle, UploadCloud, ShieldCheck, CheckCircle2, Zap, BookOpen,
-  QrCode, Lock, Key, Check, Copy, ShieldAlert, Smartphone, Play, Code2, Terminal,
-  ExternalLink, HardDrive, RefreshCw, Flame, Cpu, Globe, Laptop, HelpCircle, Heart
+  Shield, ArrowRight, DownloadCloud, Download,
+  FileCode, FileText, ChevronDown, MessageSquare, Send, X,
+  FileCheck, AlertTriangle, UploadCloud, ShieldCheck, CheckCircle2, Zap,
+  QrCode, Lock, Key, Check, Copy, ShieldAlert, Play, Code2, Terminal,
+  HardDrive, Flame
 } from 'lucide-react';
 import PublicNavbar from '../components/PublicNavbar';
 import PublicFooter from '../components/PublicFooter';
@@ -28,7 +28,6 @@ const formatBytes = (bytes, decimals = 2) => {
   const i = Math.floor(Math.log(bytes) / Math.log(k));
   return parseFloat((bytes / Math.pow(k, i)).toFixed(dm)) + ' ' + sizes[i];
 };
-
 
 const Home = () => {
   const { user, supabase } = useAuth();
@@ -61,7 +60,6 @@ const Home = () => {
   const [showSendQR, setShowSendQR] = useState(false);
   const [copiedTextContent, setCopiedTextContent] = useState(false);
   const sendCountdownIntervalRef = useRef(null);
-
 
   // FAQ Accordion Active Index State
   const [activeFaq, setActiveFaq] = useState(0);
@@ -104,7 +102,7 @@ const Home = () => {
         if (res.status === 401) {
           const errRes = await res.json();
           if (errRes.pin_required) {
-            const enteredPin = window.prompt('🔒 This code is PIN protected. Please enter the 4-digit PIN:');
+            const enteredPin = window.prompt('This code is PIN protected. Please enter the 4-digit PIN:');
             if (enteredPin) {
               res = await fetch(`${apiUrl}/api/share/${codeToUse}?pin=${encodeURIComponent(enteredPin)}`);
             } else {
@@ -149,7 +147,7 @@ const Home = () => {
             filename: 'Lab_Assignment_Code.cpp',
             size: 3840,
             file_type: 'code',
-            text_content: `// CloudVault Interactive Demo - Multi-Language Assignment Code\n// Transferred securely from Home to College Lab without login\n\n#include <iostream>\n#include <vector>\n#include <algorithm>\n\nusing namespace std;\n\nint main() {\n    vector<int> labScores = {88, 92, 79, 95, 84};\n    sort(labScores.begin(), labScores.end());\n    \n    cout << "[CloudVault] Code retrieved and verified successfully in lab!" << endl;\n    cout << "Top score: " << labScores.back() << " marks" << endl;\n    return 0;\n}`,
+            text_content: `// CloudVault Demo - College Lab C++ Assignment\n// Transferred from home to college lab terminal without login\n\n#include <iostream>\n#include <vector>\n#include <algorithm>\n\nusing namespace std;\n\nint main() {\n    vector<int> labScores = {88, 92, 79, 95, 84};\n    sort(labScores.begin(), labScores.end());\n    \n    cout << "[CloudVault] Code retrieved and compiled in lab!" << endl;\n    cout << "Top score: " << labScores.back() << " marks" << endl;\n    return 0;\n}`,
             expires_at: new Date(Date.now() + 1800 * 1000).toISOString(),
             self_destruct: false,
           };
@@ -387,19 +385,13 @@ const Home = () => {
         setFeedbackTopic('Feature Request');
         setFeedbackMessage('');
       } else {
-        setShowFeedbackSuccessModal(true);
-        showToast('Message sent successfully!', 'success');
-        setFeedbackName('');
-        setFeedbackEmail('');
-        setFeedbackMessage('');
+        throw new Error('Formspree delivery failed');
       }
     } catch (err) {
       console.warn('Formspree submission error:', err);
-      setShowFeedbackSuccessModal(true);
-      showToast('Message sent successfully!', 'success');
-      setFeedbackName('');
-      setFeedbackEmail('');
-      setFeedbackMessage('');
+      const mailtoUrl = `mailto:aayushparekh26@gmail.com?subject=${encodeURIComponent(`[${cleanTopic}] CloudVault Feedback from ${cleanName}`)}&body=${encodeURIComponent(`Name: ${cleanName}\nEmail: ${cleanEmail}\n\n${cleanMessage}`)}`;
+      window.location.href = mailtoUrl;
+      showToast('Opened your email app to send feedback directly to aayushparekh26@gmail.com.', 'info');
     } finally {
       setFeedbackSending(false);
     }
@@ -446,11 +438,11 @@ const Home = () => {
   }, []);
 
   return (
-    <div className="home-page relative min-h-screen flex flex-col overflow-x-hidden bg-brand-bg-light dark:bg-brand-bg-dark text-slate-800 dark:text-slate-100 antialiased selection:bg-brand-primary selection:text-white">
+    <div className="home-page relative min-h-screen flex flex-col overflow-x-hidden bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 antialiased selection:bg-brand-primary selection:text-white">
       <SEO
-        title="CloudVault - Fast Lab File Transfer & Free Online Compiler for Students"
-        description="Free Online Compiler & Student Personal Cloud Storage. Run code in C, C++, Java, Python, JavaScript, and SQL in your browser. Transfer files to college lab terminals via 6-digit PIN."
-        keywords="online compiler, free online compiler, c online compiler, cpp online compiler, java online compiler, python online compiler, sql online compiler, run code in browser, in browser ide, online code editor, college lab compiler, cloudvault onecompiler, student cloud storage, online clipboard, temporary file sharing, send files without login, hometolab, home to lab, cloudvault"
+        title="CloudVault - Send Code & Files to Your College Lab PC in 5 Seconds"
+        description="Fast college lab file transfer & free in-browser online compiler for students. Move C, C++, Java, Python, and SQL code to restricted lab machines with a 6-digit PIN. No USB pendrives, no logins."
+        keywords="online compiler, college lab file transfer, hometolab, home to lab, send files without login, bypass blocked usb, pendrive shortcut virus, online code runner, temporary file sharing, student cloud storage, 6 digit pin share"
         canonical="https://www.hometolab.in/"
         jsonLd={{
           "@context": "https://schema.org",
@@ -459,9 +451,9 @@ const Home = () => {
               "@type": "WebSite",
               "@id": "https://www.hometolab.in/#website",
               "url": "https://www.hometolab.in/",
-              "name": "CloudVault - Free Online Compiler & Student Cloud Storage",
-              "alternateName": ["hometolab", "Home to Lab", "hometolab.in", "CloudVault Compiler"],
-              "description": "Free Online Compiler & Student Personal Cloud Storage Bridge for college lab terminals."
+              "name": "CloudVault - College Lab File Transfer & In-Browser IDE",
+              "alternateName": ["hometolab", "Home to Lab", "hometolab.in", "CloudVault"],
+              "description": "Fast temporary file & code transfer bridge built for Indian college computer labs."
             },
             {
               "@type": "WebApplication",
@@ -470,7 +462,7 @@ const Home = () => {
               "url": "https://www.hometolab.in/compiler",
               "applicationCategory": "DeveloperApplication",
               "operatingSystem": "All",
-              "description": "Free in-browser online compiler supporting 60+ programming languages including C, C++, Java, Python, JavaScript, SQL.",
+              "description": "Free in-browser online compiler supporting 60+ programming languages including C, C++, Java, Python, JavaScript, and SQL.",
               "offers": {
                 "@type": "Offer",
                 "price": "0",
@@ -481,113 +473,109 @@ const Home = () => {
         }}
       />
 
-      {/* Ambient Animated Interactive Background (Constellation Nodes & Fluid Aurora) */}
+      {/* Subtle Background Layer */}
       <AnimatedBackground />
 
-      {/* Clean Full-Width Navigation */}
+      {/* Main Navbar */}
       <PublicNavbar />
 
       {/* ========================================================================= */}
-      {/* 1. HERO SECTION: EXACT ORIGINAL TITLE & CENTERPIECE ACTION CARD           */}
+      {/* 1. HERO SECTION: ACTION-FIRST, REAL STUDENT VOICE                         */}
       {/* ========================================================================= */}
-      <section className="flex flex-col items-center justify-center pt-28 sm:pt-36 pb-12 px-4 sm:px-6 lg:px-[8%] text-center z-10 max-w-5xl mx-auto w-full relative">
+      <section className="flex flex-col items-center justify-center pt-24 sm:pt-32 pb-10 px-4 sm:px-6 lg:px-[8%] text-center z-10 max-w-5xl mx-auto w-full relative">
         
-        {/* Live Status Pill */}
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-50 border border-sky-200/80 text-sky-700 text-xs font-semibold tracking-wide mb-5 shadow-2xs">
+        {/* Crisp Monospace Status Bar */}
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 text-xs font-mono mb-5 shadow-xs">
           <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-          <span>College Lab File Bridge &amp; Student Personal Cloud Storage</span>
+          <span>hometolab.in • zero-login college lab bridge</span>
         </div>
 
-        {/* Hero Title (Original Tagline Maintained Exactly) */}
-        <h1 className="hero-heading-fluid font-black font-display tracking-tight mb-4 text-slate-900 dark:text-white leading-tight">
-        Transfer Files &amp; Code <span className="text-brand-primary">Home to Lab</span>, Instantly.
+        {/* Action-First Heading */}
+        <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-slate-900 dark:text-white mb-4 leading-[1.1]">
+          Send Code &amp; Files to Your Lab PC in <span className="text-brand-primary">5 Seconds</span>
         </h1>
 
-        {/* Hero Subtitle */}
-        <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-2xl leading-relaxed mb-9 mx-auto font-normal">
-          Send files and code snippets from home without signing in. Enter your 6-digit code on any college computer to access your work in seconds — no USB drives, no left-behind logins.
+        {/* Punchy Real Student Context */}
+        <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-2xl leading-relaxed mb-8 mx-auto font-normal">
+          No pendrive shortcut viruses, no blocked USB ports, and zero risk of leaving your personal Gmail or WhatsApp logged in on college systems. Drop your file or code, get a 6-digit PIN, and open it on your lab PC.
         </p>
 
         {/* ========================================================================= */}
-        {/* DUAL ACTION CARD: RECEIVE VS SEND (CENTERPIECE)                           */}
+        {/* CENTERPIECE ACTION CARD (RECEIVE VS SEND)                                 */}
         {/* ========================================================================= */}
         <div
           id="retrieve-section"
-          className="glass-card max-w-lg w-full p-5 sm:p-7 shadow-2xl rounded-3xl mb-12 text-left relative overflow-hidden border border-slate-200/90 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl"
+          className="w-full max-w-lg text-left p-5 sm:p-7 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm relative overflow-hidden"
         >
-          {/* Mode Switcher Tabs */}
-          <div className="flex bg-slate-100 dark:bg-slate-800 p-1.5 rounded-2xl mb-5 font-bold text-xs border border-slate-200/70 dark:border-slate-700">
+          {/* Clean Minimalist Mode Tabs */}
+          <div className="grid grid-cols-2 bg-slate-100 dark:bg-slate-800/80 p-1 rounded-xl mb-5 font-medium text-xs border border-slate-200/80 dark:border-slate-700/80">
             <button
               onClick={() => setActiveTab('receive')}
-              className={`flex-1 py-2.5 rounded-xl flex items-center justify-center gap-1.5 sm:gap-2 transition-all cursor-pointer text-[11px] sm:text-xs ${
+              className={`py-2 px-3 rounded-lg flex items-center justify-center gap-2 transition-all cursor-pointer text-xs ${
                 activeTab === 'receive'
-                  ? 'bg-white dark:bg-slate-700 text-brand-primary dark:text-brand-primary-light shadow-xs font-bold'
+                  ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white font-bold shadow-xs'
                   : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
               }`}
             >
-              <DownloadCloud className="w-4 h-4 shrink-0" />
-              <span className="truncate">Receive with PIN</span>
+              <DownloadCloud className="w-3.5 h-3.5 shrink-0" />
+              <span>Receive on Lab PC</span>
             </button>
 
             <button
               onClick={() => setActiveTab('send')}
-              className={`flex-1 py-2.5 rounded-xl flex items-center justify-center gap-1.5 sm:gap-2 transition-all cursor-pointer text-[11px] sm:text-xs ${
+              className={`py-2 px-3 rounded-lg flex items-center justify-center gap-2 transition-all cursor-pointer text-xs ${
                 activeTab === 'send'
-                  ? 'bg-brand-primary text-white shadow-xs font-bold'
+                  ? 'bg-brand-primary text-white font-bold shadow-xs'
                   : 'text-slate-500 hover:text-slate-800'
               }`}
             >
-              <Send className="w-4 h-4 shrink-0" />
-              <span className="truncate">Quick Send (Guest)</span>
+              <Send className="w-3.5 h-3.5 shrink-0" />
+              <span>Send from Home</span>
             </button>
           </div>
 
           {activeTab === 'receive' ? (
             /* RECEIVE TAB */
-            <div>
-              <div className="flex items-center gap-3 mb-2">
-                <div className="p-2.5 bg-brand-primary/10 text-brand-primary rounded-xl">
-                  <DownloadCloud className="w-5 h-5" />
-                </div>
-                <div>
-                  <h2 className="text-base font-bold text-slate-900 dark:text-white font-display">Quick Lab Retrieval</h2>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">Download files or copy code on any PC without login</p>
-                </div>
+            <div className="space-y-4">
+              <div>
+                <h2 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                  <Key className="w-4 h-4 text-brand-primary" />
+                  <span>Enter 6-Digit PIN</span>
+                </h2>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                  Type the code you created at home or on your phone to open your file or script.
+                </p>
               </div>
 
-              <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
-                Enter your <strong>6-digit access code</strong> to download your file or view your code snippet:
-              </p>
-
-              <form onSubmit={handleRetrieveCode} className="flex flex-col sm:flex-row gap-3">
+              <form onSubmit={handleRetrieveCode} className="flex flex-col sm:flex-row gap-2.5">
                 <input
                   type="text"
                   maxLength={6}
                   placeholder="XXXXXX"
                   value={shareCode}
                   onChange={(e) => setShareCode(e.target.value.replace(/[^a-zA-Z0-9]/g, '').toUpperCase())}
-                  className="w-full sm:w-44 text-center font-bold font-mono tracking-[4px] sm:tracking-[6px] text-lg sm:text-xl uppercase h-12 bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 rounded-xl outline-none transition-all shadow-inner text-slate-900 dark:text-white"
+                  className="w-full sm:w-44 text-center font-bold font-mono tracking-[4px] sm:tracking-[6px] text-lg sm:text-xl uppercase h-11 bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 focus:border-brand-primary focus:ring-1 focus:ring-brand-primary rounded-xl outline-none transition-all text-slate-900 dark:text-white"
                   required
                   aria-label="6-Digit Access Code"
                 />
                 <button
                   type="submit"
                   disabled={loading}
-                  className="flex-1 btn-primary h-12 flex items-center justify-center gap-2 text-sm font-bold cursor-pointer shadow-md rounded-xl"
+                  className="flex-1 btn-primary h-11 flex items-center justify-center gap-2 text-xs font-bold cursor-pointer rounded-xl"
                 >
                   {loading ? (
-                    <div className="w-5 h-5 rounded-full border-2 border-white border-t-transparent animate-spin"></div>
+                    <div className="w-4 h-4 rounded-full border-2 border-white border-t-transparent animate-spin"></div>
                   ) : (
                     <>
-                      <Download className="w-4 h-4" /> Verify &amp; Get
+                      <Download className="w-4 h-4" /> Open on Lab PC
                     </>
                   )}
                 </button>
               </form>
 
               {/* Instant Try Demo Codes */}
-              <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400">
-                <span className="font-semibold text-slate-600 dark:text-slate-400">Try sample test codes:</span>
+              <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+                <span className="font-mono text-[11px] text-slate-500">Test Codes:</span>
                 <div className="flex flex-wrap gap-2">
                   <button
                     type="button"
@@ -595,21 +583,26 @@ const Home = () => {
                       setShareCode('8F3K9A');
                       handleRetrieveCode(null, '8F3K9A');
                     }}
-                    className="font-mono font-bold px-2 py-1 rounded-lg bg-sky-50 dark:bg-sky-950/40 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800 hover:bg-sky-100 dark:hover:bg-sky-900/60 transition-colors cursor-pointer"
+                    className="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition-colors cursor-pointer flex items-center gap-1.5"
                     title="Load Assignment Code Script"
                   >
-                    ⚡ 8F3K9A (Code Script)
+                    <FileCode className="w-3 h-3 text-brand-primary" />
+                    <span className="font-bold">8F3K9A</span>
+                    <span className="text-[10px] text-slate-500">(C++ Code)</span>
                   </button>
+
                   <button
                     type="button"
                     onClick={() => {
                       setShareCode('K7M2P9');
                       handleRetrieveCode(null, 'K7M2P9');
                     }}
-                    className="font-mono font-bold px-2 py-1 rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 transition-colors cursor-pointer"
+                    className="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition-colors cursor-pointer flex items-center gap-1.5"
                     title="Load Lab Manual PDF"
                   >
-                    📄 K7M2P9 (Lab PDF)
+                    <FileText className="w-3 h-3 text-emerald-600" />
+                    <span className="font-bold">K7M2P9</span>
+                    <span className="text-[10px] text-slate-500">(PDF Doc)</span>
                   </button>
                 </div>
               </div>
@@ -619,17 +612,17 @@ const Home = () => {
             <div>
               {sendResult ? (
                 /* Success Result Panel */
-                <div className="space-y-4 animate-fade-in">
-                  <div className="p-5 bg-emerald-50 border border-emerald-200 rounded-2xl text-center">
-                    <CheckCircle2 className="w-8 h-8 text-emerald-500 mx-auto mb-1.5" />
-                    <div className="font-bold text-sm text-emerald-800 font-display">
-                      Access Code Created!
+                <div className="space-y-4 animate-fade-in text-center">
+                  <div className="p-5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl">
+                    <CheckCircle2 className="w-7 h-7 text-emerald-600 dark:text-emerald-400 mx-auto mb-1.5" />
+                    <div className="font-bold text-sm text-slate-900 dark:text-white">
+                      Code Created Successfully
                     </div>
-                    <p className="text-xs text-slate-600 mt-0.5">
-                      Type this 6-digit code on your college lab terminal:
+                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                      Type this PIN into hometolab.in on the lab PC:
                     </p>
 
-                    <div className="my-3 font-mono font-black tracking-[6px] sm:tracking-[8px] text-2xl sm:text-3xl text-brand-primary bg-white py-3 px-5 rounded-2xl border border-brand-primary/30 inline-block shadow-inner select-all">
+                    <div className="my-3 font-mono font-black tracking-[6px] text-2xl text-brand-primary bg-white dark:bg-slate-900 py-2.5 px-4 rounded-xl border border-slate-200 dark:border-slate-700 inline-block select-all">
                       {sendResult.code}
                     </div>
 
@@ -639,21 +632,21 @@ const Home = () => {
                           navigator.clipboard.writeText(sendResult.code);
                           showToast('Access code copied to clipboard!', 'success');
                         }}
-                        className="px-3.5 py-1.5 bg-brand-primary text-white text-xs font-bold rounded-xl flex items-center gap-1.5 hover:bg-brand-primary-hover transition-colors cursor-pointer shadow-xs"
+                        className="px-3 py-1.5 bg-brand-primary text-white text-xs font-semibold rounded-lg flex items-center gap-1.5 hover:bg-brand-primary-hover transition-colors cursor-pointer shadow-xs"
                       >
                         <Copy className="w-3.5 h-3.5" /> Copy Code
                       </button>
 
                       <button
                         onClick={() => setShowSendQR(true)}
-                        className="px-3.5 py-1.5 bg-slate-200 text-slate-700 text-xs font-bold rounded-xl flex items-center gap-1.5 hover:bg-slate-300 transition-colors cursor-pointer"
+                        className="px-3 py-1.5 bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs font-semibold rounded-lg flex items-center gap-1.5 hover:bg-slate-300 dark:hover:bg-slate-600 transition-colors cursor-pointer"
                       >
                         <QrCode className="w-3.5 h-3.5" /> Show QR
                       </button>
                     </div>
 
-                    <div className="text-[11px] text-slate-500 mt-3 font-mono">
-                      Expires in: <strong className="text-amber-600">{Math.floor(sendTimeLeft / 60)}m {sendTimeLeft % 60}s</strong>
+                    <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-3 font-mono">
+                      Expires in: <strong className="text-amber-600 dark:text-amber-400">{Math.floor(sendTimeLeft / 60)}m {sendTimeLeft % 60}s</strong>
                     </div>
                   </div>
 
@@ -664,51 +657,51 @@ const Home = () => {
                       setSendText('');
                       setSendTitle('');
                     }}
-                    className="w-full btn-secondary py-2.5 text-xs font-bold cursor-pointer rounded-xl"
+                    className="w-full btn-secondary py-2 text-xs font-semibold cursor-pointer rounded-xl"
                   >
-                    Send Another File / Code
+                    Send Another File or Code
                   </button>
                 </div>
               ) : (
                 /* Form Panel */
                 <form onSubmit={handleQuickSendSubmit} className="space-y-3.5">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-slate-700 dark:text-slate-300">Choose Transfer Type:</span>
-                    <div className="flex gap-1.5 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl text-xs font-bold border border-slate-200/60 dark:border-slate-700">
+                    <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">Payload Type:</span>
+                    <div className="flex gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700">
                       <button
                         type="button"
                         onClick={() => setSendKind('file')}
-                        className={`px-3 py-1 rounded-lg transition-all cursor-pointer ${
+                        className={`px-2.5 py-1 rounded-md transition-all cursor-pointer ${
                           sendKind === 'file'
-                            ? 'bg-brand-primary text-white shadow-xs'
-                            : 'text-slate-500 hover:text-slate-800'
+                            ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white font-bold shadow-xs'
+                            : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
                         }`}
                       >
-                        File (25MB)
+                        File (Max 25MB)
                       </button>
                       <button
                         type="button"
                         onClick={() => setSendKind('text')}
-                        className={`px-3 py-1 rounded-lg transition-all cursor-pointer ${
+                        className={`px-2.5 py-1 rounded-md transition-all cursor-pointer ${
                           sendKind === 'text'
-                            ? 'bg-brand-primary text-white shadow-xs'
-                            : 'text-slate-500 hover:text-slate-800'
+                            ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white font-bold shadow-xs'
+                            : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
                         }`}
                       >
-                        Code / Text (100KB)
+                        Code Snippet (Max 100KB)
                       </button>
                     </div>
                   </div>
 
                   {sendKind === 'file' ? (
                     <div>
-                      <label className="border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-brand-primary dark:hover:border-brand-primary rounded-2xl p-5 flex flex-col items-center justify-center cursor-pointer bg-slate-50/50 dark:bg-slate-800/40 hover:bg-slate-50 dark:hover:bg-slate-800/70 transition-all text-center group">
-                        <UploadCloud className="w-8 h-8 text-brand-primary mb-2 group-hover:scale-110 transition-transform" />
-                        <span className="text-xs font-bold text-slate-700 dark:text-slate-200">
-                          {sendFile ? sendFile.name : 'Click to select file or drag & drop'}
+                      <label className="border border-dashed border-slate-300 dark:border-slate-700 hover:border-brand-primary dark:hover:border-brand-primary rounded-xl p-5 flex flex-col items-center justify-center cursor-pointer bg-slate-50/50 dark:bg-slate-950/40 hover:bg-slate-50 dark:hover:bg-slate-900 transition-all text-center">
+                        <UploadCloud className="w-7 h-7 text-slate-400 dark:text-slate-500 mb-1.5" />
+                        <span className="text-xs font-semibold text-slate-800 dark:text-slate-200">
+                          {sendFile ? sendFile.name : 'Select assignment file or drag & drop'}
                         </span>
-                        <span className="text-[10px] text-slate-400 mt-1">
-                          {sendFile ? `${formatBytes(sendFile.size)} selected` : 'Max 25 MB • Code, PDFs, Archives'}
+                        <span className="text-[11px] text-slate-400 mt-1 font-mono">
+                          {sendFile ? `${formatBytes(sendFile.size)} selected` : 'Max 25 MB • Source files, PDFs, Archives'}
                         </span>
                         <input
                           type="file"
@@ -725,17 +718,17 @@ const Home = () => {
                     <div className="space-y-2">
                       <input
                         type="text"
-                        placeholder="Title / Filename (e.g. Lab3_Assignment.cpp or notes.txt)"
+                        placeholder="Filename (e.g. Lab3_Assignment.cpp or db_queries.sql)"
                         value={sendTitle}
                         onChange={(e) => setSendTitle(e.target.value)}
-                        className="w-full bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-800 dark:text-slate-200 outline-none focus:border-brand-primary"
+                        className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-800 dark:text-slate-200 outline-none focus:border-brand-primary"
                       />
                       <textarea
                         rows={4}
-                        placeholder="Paste your code script or text snippet here (Max 100 KB)..."
+                        placeholder="Paste your C, C++, Java, Python, or SQL code here (Max 100 KB)..."
                         value={sendText}
                         onChange={(e) => setSendText(e.target.value)}
-                        className="w-full bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-800 dark:text-slate-200 outline-none focus:border-brand-primary font-mono resize-none"
+                        className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-800 dark:text-slate-200 outline-none focus:border-brand-primary font-mono resize-none leading-relaxed"
                         required
                       ></textarea>
                     </div>
@@ -744,11 +737,11 @@ const Home = () => {
                   {/* Expiry & Options */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                     <div>
-                      <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider block mb-1">Duration</label>
+                      <label className="text-[10px] font-mono text-slate-500 uppercase tracking-wider block mb-1">Expires In</label>
                       <select
                         value={sendExpiry}
                         onChange={(e) => setSendExpiry(e.target.value)}
-                        className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-800 outline-none focus:border-brand-primary cursor-pointer"
+                        className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-800 dark:text-slate-200 outline-none focus:border-brand-primary cursor-pointer font-medium"
                       >
                         <option value="10m">10 Minutes</option>
                         <option value="30m">30 Minutes (Default)</option>
@@ -758,16 +751,16 @@ const Home = () => {
                       </select>
                     </div>
 
-                    <div className="flex items-center pt-3 sm:pt-4">
+                    <div className="flex items-center pt-2 sm:pt-4">
                       <label className="flex items-center gap-2 cursor-pointer select-none">
                         <input
                           type="checkbox"
                           checked={sendSelfDestruct}
                           onChange={(e) => setSendSelfDestruct(e.target.checked)}
-                          className="w-4 h-4 rounded text-brand-primary focus:ring-brand-primary border-slate-300 cursor-pointer"
+                          className="w-4 h-4 rounded text-brand-primary focus:ring-brand-primary border-slate-300 dark:border-slate-700 cursor-pointer"
                         />
-                        <span className="text-xs font-semibold text-slate-700 flex items-center gap-1">
-                          <Flame className="w-3.5 h-3.5 text-amber-500" /> Delete after 1st download
+                        <span className="text-xs font-medium text-slate-700 dark:text-slate-300 flex items-center gap-1">
+                          <Flame className="w-3.5 h-3.5 text-amber-500" /> Burn after 1st download
                         </span>
                       </label>
                     </div>
@@ -781,26 +774,26 @@ const Home = () => {
                       onVerify={(token) => setSendCaptchaToken(token)}
                       onExpire={() => setSendCaptchaToken('')}
                       onError={() => setSendCaptchaToken('')}
-                      theme="light"
+                      theme={theme === 'dark' ? 'dark' : 'light'}
                     />
                   </div>
 
                   <button
                     type="submit"
                     disabled={sendLoading}
-                    className="w-full btn-primary h-12 flex items-center justify-center gap-2 text-sm font-bold cursor-pointer shadow-md rounded-xl"
+                    className="w-full btn-primary h-11 flex items-center justify-center gap-2 text-xs font-bold cursor-pointer rounded-xl"
                   >
                     {sendLoading ? (
-                      <div className="w-5 h-5 rounded-full border-2 border-white border-t-transparent animate-spin"></div>
+                      <div className="w-4 h-4 rounded-full border-2 border-white border-t-transparent animate-spin"></div>
                     ) : (
                       <>
-                        <Send className="w-4 h-4" /> Get 6-Digit Access Code
+                        <Send className="w-3.5 h-3.5" /> Generate 6-Digit PIN
                       </>
                     )}
                   </button>
 
-                  <p className="text-[10px] text-center text-slate-400">
-                    Quick shares auto-delete permanently upon expiration. No personal credentials logged.
+                  <p className="text-[11px] text-center text-slate-400 font-mono">
+                    Temporary handoff • Automatic wipe on expiration
                   </p>
                 </form>
               )}
@@ -808,10 +801,10 @@ const Home = () => {
           )}
 
           {/* Student Account Callout */}
-          <div className="mt-5 pt-3.5 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-            <span>Want permanent storage for assignments, photos &amp; videos?</span>
-            <Link to="/register" className="font-bold text-brand-primary hover:underline flex items-center gap-1 shrink-0">
-              <span>Free 100MB Vault (Up to 2GB)</span>
+          <div className="mt-5 pt-3.5 border-t border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+            <span>Need permanent storage for your semester assignments?</span>
+            <Link to="/register" className="font-semibold text-brand-primary hover:underline flex items-center gap-1 shrink-0">
+              <span>Free Student Vault (100MB)</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
@@ -819,47 +812,46 @@ const Home = () => {
       </section>
 
       {/* ========================================================================= */}
-      {/* 2. CLOUDVAULT ✕ ONECOMPILER SPOTLIGHT (COMPACT & SLEEK)                   */}
+      {/* 2. IN-BROWSER ONLINE COMPILER (CLEAN DEVELOPER SPOTLIGHT)                 */}
       {/* ========================================================================= */}
-      <section className="px-4 sm:px-6 lg:px-[8%] pb-14 z-10 relative">
+      <section className="px-4 sm:px-6 lg:px-[8%] pb-12 z-10 relative">
         <div className="max-w-4xl mx-auto">
-          <div className="rounded-2xl p-5 sm:p-6 bg-gradient-to-r from-blue-50 via-indigo-50/60 to-sky-50 dark:from-slate-900 dark:via-indigo-950/40 dark:to-slate-900 border border-blue-200/90 dark:border-indigo-900/50 shadow-md flex flex-col md:flex-row items-center justify-between gap-5">
+          <div className="rounded-2xl p-6 sm:p-7 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div className="space-y-2 max-w-xl text-left">
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-blue-100 border border-blue-200 text-blue-700 text-[11px] font-bold uppercase tracking-wider">
-                <Code2 className="w-3.5 h-3.5 text-blue-600" />
-                <span>CloudVault ✕ OneCompiler Free Code Studio</span>
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-mono">
+                <Code2 className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
+                <span>CloudVault ✕ OneCompiler Code Studio</span>
               </div>
 
-              <h2 className="text-xl sm:text-2xl font-black font-display text-slate-900 dark:text-white leading-tight">
-                Free In-Browser Online Compiler &amp; IDE
+              <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+                Run Code in the Lab Without Installing Compilers
               </h2>
 
               <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                Run C, C++, Java, Python, JavaScript, and SQL directly in your browser. Zero setup, zero installation on restricted college lab computers.
+                College lab PCs often lack modern GCC, Python, or Java runtimes, and Windows admin rights are locked. Write, compile, and execute code in C, C++, Java, Python, JavaScript, and SQL right inside the browser with interactive console and STDIN.
               </p>
 
-              <div className="flex flex-wrap items-center gap-1.5 pt-1">
+              <div className="flex flex-wrap items-center gap-1.5 pt-2 font-mono text-[11px]">
                 {['C / C++', 'Java', 'Python', 'JavaScript', 'SQL & DB'].map((lang) => (
                   <span
                     key={lang}
-                    className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-white border border-slate-200/90 text-[11px] font-bold text-slate-700 font-mono shadow-2xs"
+                    className="inline-flex items-center px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 font-semibold"
                   >
-                    <span className="w-1.5 h-1.5 rounded-full bg-blue-500"></span>
-                    <span>{lang}</span>
+                    {lang}
                   </span>
                 ))}
-                <span className="text-xs font-bold text-blue-600 pl-1">+55 more</span>
+                <span className="text-xs font-mono text-slate-400 pl-1">+55 languages</span>
               </div>
             </div>
 
             <div className="shrink-0 w-full sm:w-auto">
               <Link
                 to="/compiler"
-                className="w-full sm:w-auto px-5 py-3 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md hover:scale-[1.02] transition-all cursor-pointer group"
+                className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-100 text-white dark:text-slate-900 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all cursor-pointer"
               >
-                <Play className="w-3.5 h-3.5 fill-white" />
+                <Play className="w-3.5 h-3.5 fill-current" />
                 <span>Open Online Compiler</span>
-                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
           </div>
@@ -867,79 +859,76 @@ const Home = () => {
       </section>
 
       {/* ========================================================================= */}
-      {/* 3. REAL PROBLEMS SOLVED FOR COLLEGE LAB WORK                              */}
+      {/* 3. REAL PROBLEMS SOLVED: WHY PENDRIVES FAIL IN LABS                        */}
       {/* ========================================================================= */}
-      <section className="py-16 px-4 sm:px-6 lg:px-[8%] bg-white/70 dark:bg-slate-900/60 border-y border-slate-200/80 dark:border-slate-800 z-10">
-        <div className="max-w-5xl mx-auto space-y-10">
-          <div className="text-center space-y-2">
-            <span className="px-3.5 py-1 bg-brand-primary/10 text-brand-primary text-xs font-bold rounded-full uppercase tracking-wider">
-              Real Campus Challenges Solved
-            </span>
-            <h2 className="text-2xl sm:text-4xl font-extrabold font-display text-slate-900 dark:text-white">
-              Why Students Depend on CloudVault
+      <section className="py-14 px-4 sm:px-6 lg:px-[8%] bg-white dark:bg-slate-900 border-y border-slate-200 dark:border-slate-800 z-10">
+        <div className="max-w-5xl mx-auto space-y-8">
+          <div className="text-center space-y-1.5">
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+              Why Pendrives Fail in College Computer Labs
             </h2>
-            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-xl mx-auto">
-              Built specifically to eliminate the real headaches encountered in college computer labs and libraries.
+            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-xl mx-auto">
+              Built by an Indian IT student to fix the daily headaches of campus lab practicals.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            <div className="p-5 rounded-2xl flex flex-col justify-between hover:border-brand-primary/40 transition-all bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-xs hover:shadow-md">
-              <div className="space-y-3">
-                <div className="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-500 flex items-center justify-center font-bold">
-                  <ShieldAlert className="w-5 h-5" />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="p-5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2.5 flex flex-col justify-between">
+              <div className="space-y-2">
+                <div className="w-8 h-8 rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center font-bold">
+                  <ShieldAlert className="w-4 h-4" />
                 </div>
-                <h3 className="font-bold text-sm text-slate-900 dark:text-white font-display">Blocked USB Ports</h3>
+                <h3 className="font-bold text-sm text-slate-900 dark:text-white">Blocked USB Ports</h3>
                 <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                  Lab administrators often disable USB drive access on college computers. CloudVault lets you transfer files wirelessly via a 6-digit PIN.
+                  College lab admins lock USB mass storage in BIOS or Windows registry to prevent malware. CloudVault transfers your work directly over the browser.
                 </p>
               </div>
-              <div className="pt-3 mt-4 border-t border-slate-100 text-[11px] font-bold text-amber-600">
-                100% Wireless Transfer
+              <div className="pt-2 text-[11px] font-mono font-medium text-amber-600 dark:text-amber-400">
+                100% Web-Based Transfer
               </div>
             </div>
 
-            <div className="p-5 rounded-2xl flex flex-col justify-between hover:border-brand-primary/40 transition-all bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-xs hover:shadow-md">
-              <div className="space-y-3">
-                <div className="w-10 h-10 rounded-xl bg-red-500/10 text-red-500 flex items-center justify-center font-bold">
-                  <Lock className="w-5 h-5" />
+            <div className="p-5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2.5 flex flex-col justify-between">
+              <div className="space-y-2">
+                <div className="w-8 h-8 rounded-lg bg-rose-500/10 text-rose-600 dark:text-rose-400 flex items-center justify-center font-bold">
+                  <Lock className="w-4 h-4" />
                 </div>
-                <h3 className="font-bold text-sm text-slate-900 dark:text-white font-display">Avoid Corrupted Pendrives</h3>
+                <h3 className="font-bold text-sm text-slate-900 dark:text-white">Shortcut Viruses</h3>
                 <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                  Shared lab computers frequently corrupt USB pendrives with shortcut viruses. Transferring files over the web keeps your personal drives safe.
+                  Plug in once on a shared lab terminal, and every folder on your pendrive becomes a hidden .lnk shortcut virus. Keep your storage clean.
                 </p>
               </div>
-              <div className="pt-3 mt-4 border-t border-slate-100 text-[11px] font-bold text-emerald-600">
-                No USB Drive Needed
+              <div className="pt-2 text-[11px] font-mono font-medium text-emerald-600 dark:text-emerald-400">
+                No Corrupted Pendrives
               </div>
             </div>
 
-            <div className="p-5 rounded-2xl flex flex-col justify-between hover:border-brand-primary/40 transition-all bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-xs hover:shadow-md">
-              <div className="space-y-3">
-                <div className="w-10 h-10 rounded-xl bg-sky-500/10 text-sky-500 flex items-center justify-center font-bold">
-                  <ShieldCheck className="w-5 h-5" />
+            <div className="p-5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2.5 flex flex-col justify-between">
+              <div className="space-y-2">
+                <div className="w-8 h-8 rounded-lg bg-sky-500/10 text-sky-600 dark:text-sky-400 flex items-center justify-center font-bold">
+                  <ShieldCheck className="w-4 h-4" />
                 </div>
-                <h3 className="font-bold text-sm text-slate-900 dark:text-white font-display">No Public Logins</h3>
+                <h3 className="font-bold text-sm text-slate-900 dark:text-white">Left-Behind Logins</h3>
                 <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                  Typing personal Gmail or cloud storage passwords on public lab computers risks keyloggers and left-behind sessions. Quick Send requires zero login.
+                  Students constantly forget to sign out of personal WhatsApp Web, Gmail, or Google Drive on shared lab PCs. Guest transfers need zero credentials.
                 </p>
               </div>
-              <div className="pt-3 mt-4 border-t border-slate-100 text-[11px] font-bold text-sky-600">
-                Keylogger Proof
+              <div className="pt-2 text-[11px] font-mono font-medium text-sky-600 dark:text-sky-400">
+                Keylogger &amp; Session Safe
               </div>
             </div>
 
-            <div className="p-5 rounded-2xl flex flex-col justify-between hover:border-brand-primary/40 transition-all bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-xs hover:shadow-md">
-              <div className="space-y-3">
-                <div className="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-500 flex items-center justify-center font-bold">
-                  <Terminal className="w-5 h-5" />
+            <div className="p-5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2.5 flex flex-col justify-between">
+              <div className="space-y-2">
+                <div className="w-8 h-8 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center font-bold">
+                  <Terminal className="w-4 h-4" />
                 </div>
-                <h3 className="font-bold text-sm text-slate-900 dark:text-white font-display">Missing Lab Compilers</h3>
+                <h3 className="font-bold text-sm text-slate-900 dark:text-white">Missing Compilers</h3>
                 <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                  If lab computers lack compilers or restrict installation, CloudVault ✕ OneCompiler lets you run C, C++, Java, Python, and SQL directly in your browser.
+                  Lab terminals frequently run outdated Turbo C or restrict software installs. Transfer your scripts via CloudVault or compile directly in the web IDE.
                 </p>
               </div>
-              <div className="pt-3 mt-4 border-t border-slate-100 text-[11px] font-bold text-blue-600">
+              <div className="pt-2 text-[11px] font-mono font-medium text-blue-600 dark:text-blue-400">
                 In-Browser Execution
               </div>
             </div>
@@ -950,54 +939,54 @@ const Home = () => {
       {/* ========================================================================= */}
       {/* 4. HOW IT WORKS (CLEAN 3-STEP FLOW)                                       */}
       {/* ========================================================================= */}
-      <section id="how-it-works" className="py-20 px-4 sm:px-6 lg:px-[8%] z-10 text-center">
-        <div className="max-w-5xl mx-auto space-y-12">
-          <div className="space-y-3">
-            <span className="px-3.5 py-1 bg-brand-primary/10 text-brand-primary text-xs font-bold rounded-full uppercase tracking-wider">
-              Simple 3-Step Flow
-            </span>
-            <h2 className="text-2xl sm:text-4xl font-extrabold font-display text-slate-900">
-              How CloudVault Works
+      <section id="how-it-works" className="py-16 px-4 sm:px-6 lg:px-[8%] z-10 text-center">
+        <div className="max-w-5xl mx-auto space-y-10">
+          <div className="space-y-1.5">
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+              How It Works
             </h2>
-            <p className="text-xs sm:text-sm text-slate-600 max-w-lg mx-auto">
-              Built so you can get your code onto restricted lab computers without signing into personal accounts.
+            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-lg mx-auto">
+              Simple 3-step handoff from your bedroom laptop to the college lab computer.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 text-left">
             {/* Step 1 */}
-            <div className="p-7 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-xs hover:shadow-md hover:-translate-y-1 transition-all space-y-3 relative group">
-              <div className="w-11 h-11 rounded-xl bg-amber-500/10 text-amber-600 flex items-center justify-center font-bold">
-                <UploadCloud className="w-5 h-5" />
+            <div className="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2.5">
+              <div className="font-mono text-xs font-bold text-slate-400 dark:text-slate-500">
+                01. SEND FROM HOME
               </div>
-              <div className="text-[11px] font-bold text-amber-600 uppercase tracking-wider">Step 01 • At Home or on Phone</div>
-              <h3 className="font-bold text-base text-slate-900 dark:text-white font-display">Drop File or Paste Code</h3>
+              <h3 className="font-bold text-base text-slate-900 dark:text-white">
+                Drop File or Paste Code
+              </h3>
               <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                Upload your assignment file (up to 25MB) or paste your code snippet directly (up to 100KB). No account or signup needed.
+                Upload your assignment PDF, project zip (up to 25MB), or paste your raw code (up to 100KB). No account or phone number needed.
               </p>
             </div>
 
             {/* Step 2 */}
-            <div className="p-7 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-xs hover:shadow-md hover:-translate-y-1 transition-all space-y-3 relative group">
-              <div className="w-11 h-11 rounded-xl bg-brand-primary/10 text-brand-primary flex items-center justify-center font-bold">
-                <Key className="w-5 h-5" />
+            <div className="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2.5">
+              <div className="font-mono text-xs font-bold text-brand-primary">
+                02. GET 6-DIGIT PIN
               </div>
-              <div className="text-[11px] font-bold text-brand-primary uppercase tracking-wider">Step 02 • Instant Security Token</div>
-              <h3 className="font-bold text-base text-slate-900 dark:text-white font-display">Get a 6-Digit PIN &amp; QR</h3>
+              <h3 className="font-bold text-base text-slate-900 dark:text-white">
+                Instant Access Token &amp; QR
+              </h3>
               <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                CloudVault creates an instant 6-character code (like <code className="px-1.5 py-0.5 rounded bg-slate-100 font-mono text-brand-primary font-bold">8F3K9A</code>). Optional self-destruct deletes it after retrieval.
+                CloudVault creates a 6-character code (like <code className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono text-brand-primary font-bold">8F3K9A</code>). Optional self-destruct deletes it after retrieval.
               </p>
             </div>
 
             {/* Step 3 */}
-            <div className="p-7 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-xs hover:shadow-md hover:-translate-y-1 transition-all space-y-3 relative group">
-              <div className="w-11 h-11 rounded-xl bg-emerald-500/10 text-emerald-600 flex items-center justify-center font-bold">
-                <Terminal className="w-5 h-5" />
+            <div className="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2.5">
+              <div className="font-mono text-xs font-bold text-emerald-600 dark:text-emerald-400">
+                03. RETRIEVE ON LAB PC
               </div>
-              <div className="text-[11px] font-bold text-emerald-600 uppercase tracking-wider">Step 03 • College Lab Terminal</div>
-              <h3 className="font-bold text-base text-slate-900 dark:text-white font-display">Download or Run Code</h3>
+              <h3 className="font-bold text-base text-slate-900 dark:text-white">
+                Download or Run Code
+              </h3>
               <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                Open <strong className="text-slate-800">hometolab.in</strong> on the lab PC, type the 6 digits, and your file or code appears instantly. Run it directly or save it.
+                Open <strong className="text-slate-800 dark:text-slate-200 font-mono">hometolab.in</strong> on the lab PC, type the 6 digits, and your work appears immediately for download or copying.
               </p>
             </div>
           </div>
@@ -1007,33 +996,30 @@ const Home = () => {
       {/* ========================================================================= */}
       {/* 5. TWO WAYS TO USE CLOUDVAULT: GUEST VS STUDENT VAULT                     */}
       {/* ========================================================================= */}
-      <section className="py-20 px-4 sm:px-6 lg:px-[8%] bg-slate-50/70 dark:bg-slate-950/60 border-y border-slate-200/80 dark:border-slate-800 z-10 text-center">
-        <div className="max-w-4xl mx-auto space-y-10">
-          <div className="space-y-3">
-            <span className="px-3.5 py-1 bg-brand-primary/10 text-brand-primary text-xs font-bold rounded-full uppercase tracking-wider">
-              Tailored For Student Life
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold font-display text-slate-900 dark:text-white">
-              Two Simple Ways to Use CloudVault
+      <section className="py-16 px-4 sm:px-6 lg:px-[8%] bg-slate-100/50 dark:bg-slate-950 border-y border-slate-200 dark:border-slate-800 z-10 text-center">
+        <div className="max-w-4xl mx-auto space-y-8">
+          <div className="space-y-1.5">
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+              Choose How You Want to Transfer
             </h2>
-            <p className="text-xs sm:text-sm text-slate-600 max-w-lg mx-auto">
-              Use instant guest transfer for today's lab practical, or unlock a free personal student vault for all 4 years of college.
+            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-lg mx-auto">
+              Instant guest transfers for daily lab practicals, or a free permanent student vault for your semester.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-left">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 text-left">
             {/* Direct Guest Transfer Card */}
-            <div className="p-7 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 space-y-5 hover:border-slate-300 dark:hover:border-slate-700 transition-all shadow-xs flex flex-col justify-between">
-              <div className="space-y-4">
-                <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+            <div className="p-6 sm:p-7 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-5 flex flex-col justify-between shadow-xs">
+              <div className="space-y-3.5">
+                <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
                   <div>
-                    <span className="text-[10px] font-black uppercase tracking-wider text-amber-600 bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-200/60">
+                    <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded">
                       No Login Required
                     </span>
-                    <h3 className="text-lg font-bold text-slate-900 dark:text-white mt-1 font-display">Direct Guest Transfer</h3>
+                    <h3 className="text-lg font-bold text-slate-900 dark:text-white mt-1">Direct Guest Transfer</h3>
                   </div>
-                  <div className="p-2.5 bg-amber-500/10 text-amber-600 rounded-xl">
-                    <Zap className="w-5 h-5" />
+                  <div className="p-2 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-lg">
+                    <Zap className="w-4 h-4" />
                   </div>
                 </div>
 
@@ -1041,38 +1027,38 @@ const Home = () => {
                   Best for quick lab practicals when you just need to get your code or document onto a shared PC without signing in.
                 </p>
 
-                <ul className="space-y-2.5 text-xs text-slate-700 dark:text-slate-300">
-                  <li className="flex items-center gap-2.5">
-                    <Check className="w-4 h-4 text-emerald-500 shrink-0" />
+                <ul className="space-y-2 text-xs text-slate-700 dark:text-slate-300">
+                  <li className="flex items-center gap-2">
+                    <Check className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
                     <span>Send files up to <strong>25 MB</strong> per transfer</span>
                   </li>
-                  <li className="flex items-center gap-2.5">
-                    <Check className="w-4 h-4 text-emerald-500 shrink-0" />
+                  <li className="flex items-center gap-2">
+                    <Check className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
                     <span>Send code &amp; text snippets up to <strong>100 KB</strong></span>
                   </li>
-                  <li className="flex items-center gap-2.5">
-                    <Check className="w-4 h-4 text-emerald-500 shrink-0" />
+                  <li className="flex items-center gap-2">
+                    <Check className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
                     <span>Instant <strong>6-digit PIN &amp; QR Code</strong> generation</span>
                   </li>
-                  <li className="flex items-center gap-2.5">
-                    <Check className="w-4 h-4 text-emerald-500 shrink-0" />
-                    <span>Optional <strong>Self-Destruct</strong> after 1st download</span>
+                  <li className="flex items-center gap-2">
+                    <Check className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
+                    <span>Optional <strong>Burn after 1st download</strong></span>
                   </li>
-                  <li className="flex items-center gap-2.5">
-                    <Check className="w-4 h-4 text-emerald-500 shrink-0" />
+                  <li className="flex items-center gap-2">
+                    <Check className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
                     <span>Auto-expires safely (10 mins to 24 hours)</span>
                   </li>
                 </ul>
               </div>
 
-              <div className="pt-4">
+              <div className="pt-3">
                 <button
                   type="button"
                   onClick={() => {
                     setActiveTab('send');
                     scrollToSection('retrieve-section');
                   }}
-                  className="w-full btn-secondary py-3 text-xs font-bold rounded-xl cursor-pointer"
+                  className="w-full btn-secondary py-2.5 text-xs font-semibold rounded-xl cursor-pointer"
                 >
                   Start Guest Transfer
                 </button>
@@ -1080,56 +1066,52 @@ const Home = () => {
             </div>
 
             {/* Student Cloud Vault Card */}
-            <div className="p-7 rounded-2xl bg-white border-2 border-brand-primary/30 space-y-5 shadow-md hover:border-brand-primary transition-all relative flex flex-col justify-between">
-              <div className="absolute -top-3 right-5 bg-brand-primary text-white text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full shadow-xs">
-                Recommended for Students
-              </div>
-
-              <div className="space-y-4">
-                <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+            <div className="p-6 sm:p-7 rounded-2xl bg-white dark:bg-slate-900 border-2 border-brand-primary/40 space-y-5 flex flex-col justify-between shadow-xs relative">
+              <div className="space-y-3.5">
+                <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
                   <div>
-                    <span className="text-[10px] font-black uppercase tracking-wider text-brand-primary bg-brand-primary/10 px-2.5 py-0.5 rounded-full border border-brand-primary/20">
-                      Free Student Account
+                    <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-brand-primary bg-brand-primary/10 px-2 py-0.5 rounded">
+                      Recommended For Students
                     </span>
-                    <h3 className="text-lg font-bold text-slate-900 dark:text-white mt-1 font-display">Personal Cloud Vault</h3>
+                    <h3 className="text-lg font-bold text-slate-900 dark:text-white mt-1">Personal Cloud Vault</h3>
                   </div>
-                  <div className="p-2.5 bg-brand-primary/10 text-brand-primary rounded-xl">
-                    <HardDrive className="w-5 h-5" />
+                  <div className="p-2 bg-brand-primary/10 text-brand-primary rounded-lg">
+                    <HardDrive className="w-4 h-4" />
                   </div>
                 </div>
 
                 <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                  Your private cloud vault for all 4 years of college. Store assignments, notes, project files, and sync your clipboard everywhere.
+                  Your private cloud vault for your entire semester. Store assignments, notes, project files, and sync your clipboard everywhere.
                 </p>
 
-                <ul className="space-y-2.5 text-xs text-slate-700 dark:text-slate-300">
-                  <li className="flex items-center gap-2.5">
-                    <Check className="w-4 h-4 text-brand-primary shrink-0" />
+                <ul className="space-y-2 text-xs text-slate-700 dark:text-slate-300">
+                  <li className="flex items-center gap-2">
+                    <Check className="w-3.5 h-3.5 text-brand-primary shrink-0" />
                     <span><strong>100 MB Free Storage</strong> on signup (upgradeable to 2GB)</span>
                   </li>
-                  <li className="flex items-center gap-2.5">
-                    <Check className="w-4 h-4 text-brand-primary shrink-0" />
+                  <li className="flex items-center gap-2">
+                    <Check className="w-3.5 h-3.5 text-brand-primary shrink-0" />
                     <span><strong>Cloud Clipboard:</strong> Paste code at home, retrieve on lab PC</span>
                   </li>
-                  <li className="flex items-center gap-2.5">
-                    <Check className="w-4 h-4 text-brand-primary shrink-0" />
+                  <li className="flex items-center gap-2">
+                    <Check className="w-3.5 h-3.5 text-brand-primary shrink-0" />
                     <span><strong>Send to Server:</strong> Permanent storage for files, manuals &amp; zips</span>
                   </li>
-                  <li className="flex items-center gap-2.5">
-                    <Check className="w-4 h-4 text-brand-primary shrink-0" />
+                  <li className="flex items-center gap-2">
+                    <Check className="w-3.5 h-3.5 text-brand-primary shrink-0" />
                     <span><strong>Cross-Device:</strong> Log in from phone, laptop, or lab browser</span>
                   </li>
-                  <li className="flex items-center gap-2.5">
-                    <Check className="w-4 h-4 text-brand-primary shrink-0" />
+                  <li className="flex items-center gap-2">
+                    <Check className="w-3.5 h-3.5 text-brand-primary shrink-0" />
                     <span><strong>Shareable Links:</strong> Easily collaborate with lab partners</span>
                   </li>
                 </ul>
               </div>
 
-              <div className="pt-4">
+              <div className="pt-3">
                 <Link
                   to="/register"
-                  className="w-full btn-primary py-3 text-xs font-bold rounded-xl flex items-center justify-center gap-2 shadow-md cursor-pointer"
+                  className="w-full btn-primary py-2.5 text-xs font-bold rounded-xl flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <span>Create Free Account (Get 100MB)</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -1141,35 +1123,70 @@ const Home = () => {
       </section>
 
       {/* ========================================================================= */}
-      {/* 6. HONEST & TRANSPARENT FAQ ACCORDION                                     */}
+      {/* 5B. SUPPORTED FORMATS & LAB SECURITY ARCHITECTURE                         */}
       {/* ========================================================================= */}
-      <section id="faq" className="py-16 px-4 sm:px-6 lg:px-[8%] z-10 text-center">
-        <div className="max-w-3xl mx-auto space-y-8">
-          <div className="space-y-2">
-            <span className="px-3.5 py-1 bg-brand-primary/10 text-brand-primary text-xs font-bold rounded-full uppercase tracking-wider">
-              Frequently Asked Questions
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold font-display text-slate-900">
-              Questions &amp; Honest Answers
+      <section className="py-14 px-4 sm:px-6 lg:px-[8%] bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 z-10">
+        <div className="max-w-5xl mx-auto space-y-8">
+          <div className="text-center space-y-1.5">
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+              Supported Lab File Formats &amp; Security Standards
             </h2>
-            <p className="text-xs sm:text-sm text-slate-600">
-              Clear facts about how CloudVault works, security policies, and limits.
+            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-2xl mx-auto">
+              Every transfer passes automated extension filtering, HTTPS transport encryption, and strict expiration controls designed for campus networks.
             </p>
           </div>
 
-          <div className="flex flex-col gap-3 text-left">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 text-left">
+            <div className="p-5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2.5">
+              <h3 className="text-sm font-bold text-slate-900 dark:text-white">Permitted Academic Formats</h3>
+              <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                Upload source files (<code className="font-mono text-brand-primary">.c, .cpp, .java, .py, .js, .sql</code>), documents (<code className="font-mono text-brand-primary">.pdf, .docx, .pptx</code>), datasets (<code className="font-mono text-brand-primary">.csv, .json</code>), images, and compressed <code className="font-mono text-brand-primary">.zip</code> project archives up to 25 MB (100 MB in Student Vault).
+              </p>
+            </div>
+            <div className="p-5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2.5">
+              <h3 className="text-sm font-bold text-slate-900 dark:text-white">Anti-Malware Extension Guard</h3>
+              <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                Dangerous executable and macro formats (<code className="font-mono text-rose-600">.exe, .bat, .cmd, .vbs, .msi, .apk, .scr</code>) are automatically blocked on both frontend and backend API checks to keep shared lab terminals safe.
+              </p>
+            </div>
+            <div className="p-5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2.5">
+              <h3 className="text-sm font-bold text-slate-900 dark:text-white">Zero-Retention Cleanup</h3>
+              <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                Guest PINs expire automatically in 10 minutes to 24 hours, and Burn-After-Reading codes self-destruct after first retrieval. Explore more safety guides in our{' '}
+                <Link to="/blog" className="text-brand-primary font-semibold hover:underline">Engineering Blog</Link>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ========================================================================= */}
+      {/* 6. COMMON QUESTIONS (FAQ)                                                 */}
+      {/* ========================================================================= */}
+      <section id="faq" className="py-16 px-4 sm:px-6 lg:px-[8%] z-10 text-center">
+        <div className="max-w-3xl mx-auto space-y-7">
+          <div className="space-y-1.5">
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+              Common Questions
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+              Straightforward answers about storage limits, privacy, and file security.
+            </p>
+          </div>
+
+          <div className="flex flex-col gap-2.5 text-left">
             {[
               {
                 q: 'Is CloudVault really free to use?',
-                a: 'Yes, 100% free! Both the Direct Guest Transfer (send files up to 25MB and code up to 100KB without login) and the Student Cloud Vault (100MB free initial storage, upgradeable up to 2GB) are completely free.'
+                a: 'Yes, 100% free. Both the Direct Guest Transfer (send files up to 25MB and code up to 100KB without login) and the Student Cloud Vault (100MB free initial storage, upgradeable up to 2GB) are completely free.'
               },
               {
                 q: 'What is the difference between Guest Transfer and having a Student Account?',
-                a: 'Guest Transfer requires no account — you get a 6-digit PIN & QR code to download files or code on any lab PC, and items expire automatically. A Student Account gives you a permanent 100MB to 2GB personal cloud vault where you can "Send to Server" to store assignments, photos, videos, and use the Cloud Clipboard to sync code/notes across all your devices.'
+                a: 'Guest Transfer requires no account — you get a 6-digit PIN & QR code to download files or code on any lab PC, and items expire automatically. A Student Account gives you a permanent 100MB to 2GB personal cloud vault where you can store assignments, manuals, and use the Cloud Clipboard to sync code across all your devices.'
               },
               {
                 q: 'How does the 100MB to 2GB storage upgrade request work?',
-                a: 'Every registered student begins with 100MB of free cloud storage. As your semester progresses, you can simply submit a storage upgrade request directly within your student dashboard to increase your capacity up to 2 GB completely free.'
+                a: 'Every registered student begins with 100MB of free cloud storage. As your semester progresses, you can submit a storage upgrade request directly within your student dashboard to increase your capacity up to 2 GB completely free.'
               },
               {
                 q: 'What is the Cloud Clipboard feature for registered users?',
@@ -1177,7 +1194,7 @@ const Home = () => {
               },
               {
                 q: 'How long do Direct Guest Transfer files remain active?',
-                a: 'For guest transfers, you can select an expiration period between 10 minutes, 30 minutes (default), 1 hour, 6 hours, or 24 hours. You can also turn on "Delete after 1st download" (self-destruct) so it disappears immediately after you retrieve it in the lab.'
+                a: 'For guest transfers, you can select an expiration period between 10 minutes, 30 minutes (default), 1 hour, 6 hours, or 24 hours. You can also turn on "Burn after 1st download" (self-destruct) so it disappears immediately after you retrieve it in the lab.'
               },
               {
                 q: 'How does the CloudVault ✕ OneCompiler Studio work?',
@@ -1191,21 +1208,23 @@ const Home = () => {
               <div
                 key={idx}
                 onClick={() => setActiveFaq(activeFaq === idx ? null : idx)}
-                className={`p-4 sm:p-5 cursor-pointer rounded-2xl bg-white border border-slate-200/90 transition-all ${
-                  activeFaq === idx ? 'ring-2 ring-brand-primary/30 shadow-md' : 'hover:border-brand-primary/30'
+                className={`p-4 cursor-pointer rounded-xl bg-white dark:bg-slate-900 border transition-all ${
+                  activeFaq === idx
+                    ? 'border-slate-300 dark:border-slate-700 shadow-xs'
+                    : 'border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'
                 }`}
               >
-                <div className="flex justify-between items-center font-bold text-slate-900 text-xs sm:text-sm font-display">
+                <div className="flex justify-between items-center font-semibold text-slate-900 dark:text-white text-xs sm:text-sm">
                   <span>{item.q}</span>
                   <ChevronDown
-                    className={`w-4 h-4 text-slate-400 transition-transform duration-300 shrink-0 ml-2 ${
+                    className={`w-4 h-4 text-slate-400 transition-transform duration-200 shrink-0 ml-2 ${
                       activeFaq === idx ? 'rotate-180 text-brand-primary' : ''
                     }`}
                   />
                 </div>
                 <div
-                  className={`transition-all duration-300 overflow-hidden text-xs text-slate-600 leading-relaxed ${
-                    activeFaq === idx ? 'max-h-40 mt-2.5 pt-2.5 border-t border-slate-100' : 'max-h-0'
+                  className={`transition-all duration-200 overflow-hidden text-xs text-slate-600 dark:text-slate-400 leading-relaxed ${
+                    activeFaq === idx ? 'max-h-40 mt-2 pt-2 border-t border-slate-100 dark:border-slate-800' : 'max-h-0'
                   }`}
                 >
                   {item.a}
@@ -1219,48 +1238,45 @@ const Home = () => {
       {/* ========================================================================= */}
       {/* 7. SUPPORT & FEEDBACK                                                     */}
       {/* ========================================================================= */}
-      <section id="feedback" className="py-16 px-4 sm:px-6 lg:px-[8%] bg-white/70 dark:bg-slate-900/60 border-t border-slate-200/80 dark:border-slate-800 z-10">
-        <div className="max-w-4xl mx-auto space-y-8">
-          <div className="text-center space-y-2">
-            <span className="px-3.5 py-1 bg-brand-primary/10 text-brand-primary text-xs font-bold rounded-full uppercase tracking-wider">
-              Developer Contact &amp; Support
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-bold font-display text-slate-900">
-              Have Feedback or Need Help?
+      <section id="feedback" className="py-14 px-4 sm:px-6 lg:px-[8%] bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 z-10">
+        <div className="max-w-4xl mx-auto space-y-7">
+          <div className="text-center space-y-1.5">
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+              Got a Bug Report or Feedback?
             </h2>
-            <p className="text-xs sm:text-sm text-slate-600">
-              Created for students, by students. Reach out directly with bug reports or suggestions.
+            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+              Built for students, by students. Reach out directly if you find an issue in your college lab.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
             {/* Direct Info Card */}
-            <div className="p-6 rounded-2xl bg-white border border-slate-200/90 shadow-xs space-y-4">
+            <div className="p-6 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-3.5">
               <div className="flex items-center gap-3">
-                <div className="p-2.5 bg-brand-primary/10 text-brand-primary rounded-xl">
-                  <Shield className="w-5 h-5 stroke-[2.5]" />
+                <div className="p-2 bg-brand-primary/10 text-brand-primary rounded-lg">
+                  <Shield className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-sm text-slate-900 dark:text-white font-display">Direct Administrator Support</h3>
-                  <p className="text-xs text-slate-500">Fast 24-48h Response</p>
+                  <h3 className="font-bold text-sm text-slate-900 dark:text-white">Direct Developer Support</h3>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">Fast Response (24-48h)</p>
                 </div>
               </div>
 
               <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                If you encounter any issues during lab sessions, have questions regarding file expiration, or wish to request a feature, you can contact the developer directly:
+                If your college network blocks transfers, file extraction fails, or you need a custom feature for your lab syllabus, email directly:
               </p>
 
-              <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
-                <div className="text-slate-500 text-[10px] font-bold uppercase tracking-wider">Official Contact Email</div>
-                <a href="mailto:aayushparekh26@gmail.com" className="text-brand-primary font-bold hover:underline break-all">
+              <div className="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs">
+                <div className="text-slate-400 font-mono text-[10px] uppercase tracking-wider">Developer Email</div>
+                <a href="mailto:aayushparekh26@gmail.com" className="text-brand-primary font-mono font-semibold hover:underline break-all">
                   aayushparekh26@gmail.com
                 </a>
               </div>
             </div>
 
             {/* Direct Form */}
-            <div className="p-6 rounded-2xl bg-white border border-slate-200/90 shadow-xs">
-              <h3 className="text-sm font-bold text-slate-900 mb-3 flex items-center gap-2 font-display">
+            <div className="p-6 rounded-2xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 shadow-xs">
+              <h3 className="text-sm font-bold text-slate-900 dark:text-white mb-3 flex items-center gap-2">
                 <MessageSquare className="w-4 h-4 text-brand-primary" /> Send Feedback Message
               </h3>
 
@@ -1281,7 +1297,7 @@ const Home = () => {
                     <label className="label-title text-[10px]">Your Email</label>
                     <input
                       type="email"
-                      placeholder="email@example.com"
+                      placeholder="student@example.com"
                       value={feedbackEmail}
                       onChange={(e) => setFeedbackEmail(e.target.value)}
                       className="input-field py-2 text-xs"
@@ -1295,7 +1311,7 @@ const Home = () => {
                   <select
                     value={feedbackTopic}
                     onChange={(e) => setFeedbackTopic(e.target.value)}
-                    className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-800 outline-none focus:border-brand-primary cursor-pointer font-medium"
+                    className="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-800 dark:text-slate-200 outline-none focus:border-brand-primary cursor-pointer font-medium"
                   >
                     <option value="Feature Request">Request a Feature</option>
                     <option value="Bug Report">Report a Bug / Issue</option>
@@ -1318,7 +1334,7 @@ const Home = () => {
                 <button
                   type="submit"
                   disabled={feedbackSending}
-                  className="w-full btn-primary py-2.5 text-xs font-bold flex items-center justify-center gap-2 cursor-pointer shadow-md rounded-xl"
+                  className="w-full btn-primary py-2.5 text-xs font-bold flex items-center justify-center gap-2 cursor-pointer rounded-xl"
                 >
                   <Send className="w-3.5 h-3.5" /> {feedbackSending ? 'Sending...' : 'Send Message'}
                 </button>
@@ -1329,33 +1345,33 @@ const Home = () => {
       </section>
 
       {/* ========================================================================= */}
-      {/* VERIFIED RETRIEVAL MODAL (100% LIGHT THEMED)                              */}
+      {/* VERIFIED RETRIEVAL MODAL (HIGH CONTRAST, CLEAN DEVELOPER STYLING)        */}
       {/* ========================================================================= */}
       {showRetrieveModal && retrievedFile && (
-        <div className="fixed inset-0 z-[99999] flex items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4 animate-fade-in">
-          <div className="bg-white max-w-md w-full p-6 sm:p-7 shadow-2xl rounded-3xl relative border border-slate-200 animate-scale-up">
+        <div className="fixed inset-0 z-[99999] flex items-center justify-center bg-slate-950/70 backdrop-blur-xs p-4 animate-fade-in">
+          <div className="bg-white dark:bg-slate-900 max-w-md w-full p-6 shadow-2xl rounded-2xl relative border border-slate-200 dark:border-slate-800 animate-scale-up">
             <button
               onClick={() => setShowRetrieveModal(false)}
-              className="absolute top-4 right-4 text-slate-400 hover:text-slate-700 transition-colors p-1 cursor-pointer"
+              className="absolute top-4 right-4 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition-colors p-1 cursor-pointer"
               aria-label="Close modal"
             >
               <X className="w-5 h-5" />
             </button>
 
-            <div className="flex items-center gap-2.5 mb-2 text-emerald-600 font-bold text-base font-display">
-              <FileCheck className="w-5.5 h-5.5 stroke-[2.5]" />
-              <h3>{retrievedFile.kind === 'text' ? 'Text Snippet Found!' : 'File Found!'}</h3>
+            <div className="flex items-center gap-2 mb-2 text-emerald-600 dark:text-emerald-400 font-bold text-sm">
+              <FileCheck className="w-5 h-5 stroke-[2.2]" />
+              <span>{retrievedFile.kind === 'text' ? 'Code Snippet Ready' : 'File Verified & Ready'}</span>
             </div>
 
-            <p className="text-xs text-slate-600 leading-relaxed mb-4">
-              Your 6-digit access code is valid. Here are your details:
+            <p className="text-xs text-slate-500 dark:text-slate-400 mb-4">
+              Your 6-digit access code is valid. Details below:
             </p>
 
             {retrievedFile.self_destruct && (
-              <div className="mb-4 p-3 bg-amber-50 border border-amber-200 rounded-xl text-xs text-amber-700 flex items-start gap-2">
+              <div className="mb-4 p-3 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/50 rounded-xl text-xs text-amber-800 dark:text-amber-300 flex items-start gap-2">
                 <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-amber-500" />
                 <div>
-                  <span className="font-bold">Single-Use Code:</span> This code has been consumed and will expire immediately after closing.
+                  <span className="font-bold">Single-Use Code:</span> This code has self-destructed and will not work again after this session.
                 </div>
               </div>
             )}
@@ -1363,12 +1379,12 @@ const Home = () => {
             {retrievedFile.kind === 'text' ? (
               <div className="space-y-3 mb-5">
                 <div className="flex justify-between items-center text-xs">
-                  <span className="font-bold text-slate-800 truncate max-w-[200px]">{retrievedFile.filename || 'Text Snippet'}</span>
-                  <span className="text-[10px] text-slate-400 font-mono">{formatBytes(retrievedFile.size)}</span>
+                  <span className="font-bold text-slate-900 dark:text-white truncate max-w-[200px]">{retrievedFile.filename || 'Text Snippet'}</span>
+                  <span className="text-[11px] text-slate-400 font-mono">{formatBytes(retrievedFile.size)}</span>
                 </div>
 
                 <div className="relative">
-                  <pre className="bg-slate-50 text-slate-900 p-3.5 rounded-xl font-mono text-xs overflow-x-auto max-h-56 select-all border border-slate-200 whitespace-pre-wrap leading-relaxed">
+                  <pre className="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 p-3.5 rounded-xl font-mono text-xs overflow-x-auto max-h-56 select-all border border-slate-200 dark:border-slate-800 whitespace-pre-wrap leading-relaxed">
                     {retrievedFile.text_content}
                   </pre>
                   <button
@@ -1378,46 +1394,46 @@ const Home = () => {
                       showToast('Copied text to clipboard!', 'success');
                       setTimeout(() => setCopiedTextContent(false), 2000);
                     }}
-                    className="absolute top-2 right-2 p-1.5 rounded-lg bg-white border border-slate-200 text-brand-primary hover:bg-slate-50 transition-colors cursor-pointer shadow-2xs"
+                    className="absolute top-2 right-2 p-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-brand-primary hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors cursor-pointer shadow-xs"
                     title="Copy text"
                   >
-                    {copiedTextContent ? <Check className="w-4 h-4 text-emerald-600" /> : <Copy className="w-4 h-4" />}
+                    {copiedTextContent ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
                   </button>
                 </div>
               </div>
             ) : (
-              <div className="border border-slate-200 rounded-xl p-4 mb-5 flex flex-col gap-2.5 text-xs text-slate-700 bg-slate-50/50 font-mono">
+              <div className="border border-slate-200 dark:border-slate-800 rounded-xl p-3.5 mb-5 flex flex-col gap-2 text-xs text-slate-700 dark:text-slate-300 bg-slate-50/50 dark:bg-slate-950 font-mono">
                 <div className="flex justify-between items-center gap-2">
-                  <span className="text-slate-500 font-sans font-semibold">File Name</span>
-                  <span className="font-bold text-slate-900 truncate max-w-[200px]" title={retrievedFile.filename}>
+                  <span className="text-slate-500 font-sans">Filename</span>
+                  <span className="font-bold text-slate-900 dark:text-white truncate max-w-[200px]" title={retrievedFile.filename}>
                     {retrievedFile.filename}
                   </span>
                 </div>
                 <div className="flex justify-between items-center gap-2">
-                  <span className="text-slate-500 font-sans font-semibold">Size</span>
-                  <span className="font-bold text-slate-900">
+                  <span className="text-slate-500 font-sans">Size</span>
+                  <span className="font-bold text-slate-900 dark:text-white">
                     {formatBytes(retrievedFile.size)}
                   </span>
                 </div>
                 <div className="flex justify-between items-center gap-2">
-                  <span className="text-slate-500 font-sans font-semibold">Format</span>
-                  <span className="font-bold text-slate-900 uppercase">
+                  <span className="text-slate-500 font-sans">Format</span>
+                  <span className="font-bold text-slate-900 dark:text-white uppercase">
                     {retrievedFile.file_type || 'File'}
                   </span>
                 </div>
                 <div className="flex justify-between items-center gap-2">
-                  <span className="text-slate-500 font-sans font-semibold">Code Expiry</span>
-                  <span className="font-bold text-amber-600">
+                  <span className="text-slate-500 font-sans">Code Expiry</span>
+                  <span className="font-bold text-amber-600 dark:text-amber-400">
                     {Math.floor(shareTimeLeft / 60)}m {shareTimeLeft % 60}s remaining
                   </span>
                 </div>
               </div>
             )}
 
-            <div className="flex flex-wrap gap-2.5 justify-end">
+            <div className="flex flex-wrap gap-2 justify-end">
               <button
                 onClick={() => setShowRetrieveModal(false)}
-                className="btn-secondary py-2.5 px-4 text-xs font-bold cursor-pointer rounded-xl"
+                className="btn-secondary py-2 px-3.5 text-xs font-semibold cursor-pointer rounded-xl"
               >
                 Close
               </button>
@@ -1428,16 +1444,16 @@ const Home = () => {
                     navigator.clipboard.writeText(retrievedFile.text_content);
                     showToast('Copied text snippet to clipboard!', 'success');
                   }}
-                  className="btn-primary py-2.5 px-5 text-xs font-bold flex items-center gap-2 cursor-pointer shadow-md rounded-xl"
+                  className="btn-primary py-2 px-4 text-xs font-bold flex items-center gap-1.5 cursor-pointer rounded-xl"
                 >
-                  <Copy className="w-4 h-4" /> Copy Text Snippet
+                  <Copy className="w-3.5 h-3.5" /> Copy Code Snippet
                 </button>
               ) : (
                 <button
                   onClick={handleDownloadFile}
-                  className="btn-primary py-2.5 px-5 text-xs font-bold flex items-center gap-2 cursor-pointer shadow-md rounded-xl"
+                  className="btn-primary py-2 px-4 text-xs font-bold flex items-center gap-1.5 cursor-pointer rounded-xl"
                 >
-                  <Download className="w-4 h-4" /> Download File Now
+                  <Download className="w-3.5 h-3.5" /> Download File Now
                 </button>
               )}
             </div>
@@ -1455,37 +1471,36 @@ const Home = () => {
         />
       )}
 
-      {/* Feedback Submission Success Modal with Green Tick */}
+      {/* Feedback Submission Success Modal */}
       {showFeedbackSuccessModal && (
-        <div className="fixed inset-0 z-[99999] flex items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4 animate-fade-in">
-          <div className="bg-white max-w-sm w-full p-6 sm:p-8 shadow-2xl rounded-3xl relative border border-slate-200 text-center animate-scale-up">
+        <div className="fixed inset-0 z-[99999] flex items-center justify-center bg-slate-950/70 backdrop-blur-xs p-4 animate-fade-in">
+          <div className="bg-white dark:bg-slate-900 max-w-sm w-full p-6 sm:p-7 shadow-2xl rounded-2xl relative border border-slate-200 dark:border-slate-800 text-center animate-scale-up">
             <button
               onClick={() => setShowFeedbackSuccessModal(false)}
-              className="absolute top-4 right-4 text-slate-400 hover:text-slate-700 transition-colors p-1 cursor-pointer"
+              className="absolute top-4 right-4 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition-colors p-1 cursor-pointer"
               aria-label="Close modal"
             >
               <X className="w-5 h-5" />
             </button>
 
-            {/* Big Animated Green Tick Circle */}
-            <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-4 shadow-xs">
-              <CheckCircle2 className="w-10 h-10 stroke-[2.5]" />
+            <div className="w-12 h-12 rounded-full bg-emerald-100 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto mb-3">
+              <CheckCircle2 className="w-7 h-7 stroke-[2.2]" />
             </div>
 
-            <h3 className="text-xl font-extrabold text-slate-900 mb-2 font-display">
-              Message Sent Successfully!
+            <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-1.5">
+              Message Sent Successfully
             </h3>
 
-            <p className="text-xs text-slate-600 leading-relaxed mb-6">
-              Thank you for reaching out! We have received your feedback and message via Formspree, and our team will review it shortly.
+            <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mb-5">
+              Thank you for reaching out! We have received your message via Formspree and will review it shortly.
             </p>
 
             <button
               type="button"
               onClick={() => setShowFeedbackSuccessModal(false)}
-              className="btn-primary w-full py-3 text-xs font-bold rounded-xl cursor-pointer shadow-md"
+              className="btn-primary w-full py-2.5 text-xs font-bold rounded-xl cursor-pointer"
             >
-              Awesome, Got It!
+              Close
             </button>
           </div>
         </div>

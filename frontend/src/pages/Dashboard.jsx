@@ -2784,78 +2784,27 @@ const Dashboard = () => {
 
       const decryptedBuffer = await decryptFileBuffer(chunksAll.buffer, passphrase);
       const cleanName = file.filename.replace('[encrypted]_', '');
+      const decryptedCategory = getFileCategory(cleanName, 'application/octet-stream');
 
-      if (category === 'image') {
+      if (decryptedCategory === 'images' || category === 'image') {
         const blob = new Blob([decryptedBuffer], { type: 'image/jpeg' });
         const url = URL.createObjectURL(blob);
         setPreviewImage({ title: cleanName, url: url });
-      } 
-      else if (
-      category === 'document' ||
-      ['docx', 'doc', 'pptx', 'ppt', 'xlsx', 'xls', 'csv', 'odt', 'ods', 'odp'].some(ext => file.filename.toLowerCase().endsWith('.' + ext))
-    ) {
-      const ext = file.filename.split('.').pop().toLowerCase();
-      if (ext === 'pdf') {
-        try {
-          if (previewDoc?.url && previewDoc.url.startsWith('blob:')) {
-            URL.revokeObjectURL(previewDoc.url);
-          }
-          const { data, error } = await supabase.storage
-            .from('vault')
-            .download(file.storage_path);
-          if (error) throw error;
-          
-          const blob = new Blob([data], { type: 'application/pdf' });
-          const blobUrl = URL.createObjectURL(blob);
-          setPreviewDoc({
-            title: file.filename,
-            url: blobUrl,
-            type: 'pdf',
-            size: file.size,
-            storagePath: file.storage_path
-          });
-        } catch (e) {
-          console.error('PDF preview error:', e);
-          showToast('Failed to load PDF preview.', 'danger');
-        }
-      } else {
-        try {
-          showToast('Preparing document preview...', 'info');
-          const { data, error } = await supabase.storage
-            .from('vault')
-            .createSignedUrl(file.storage_path, 3600);
-          if (error) throw error;
-
-          setPreviewDoc({
-            title: file.filename,
-            url: data.signedUrl,
-            type: 'office',
-            size: file.size,
-            storagePath: file.storage_path
-          });
-        } catch (e) {
-          console.error('Office preview error:', e);
-          showToast('Failed to generate document preview.', 'danger');
-        }
-      }
-    }
-    else if (false) {
+      } else if (cleanName.toLowerCase().endsWith('.pdf')) {
         const blob = new Blob([decryptedBuffer], { type: 'application/pdf' });
         const url = URL.createObjectURL(blob);
         setPreviewDoc({ title: cleanName, url: url, type: 'pdf', size: decryptedBuffer.byteLength });
-      } 
-      else if (category === 'text' || category === 'code') {
+      } else if (decryptedCategory === 'text' || decryptedCategory === 'code' || category === 'text' || category === 'code') {
         const textDecoder = new TextDecoder();
         const text = textDecoder.decode(decryptedBuffer);
         setPreviewText({ title: cleanName, content: text });
-      } 
-      else if (category === 'video' || category === 'audio') {
-        const mime = category === 'video' ? 'video/mp4' : 'audio/mpeg';
+      } else if (decryptedCategory === 'video' || decryptedCategory === 'audio' || category === 'video' || category === 'audio') {
+        const mediaType = (decryptedCategory === 'video' || category === 'video') ? 'video' : 'audio';
+        const mime = mediaType === 'video' ? 'video/mp4' : 'audio/mpeg';
         const blob = new Blob([decryptedBuffer], { type: mime });
         const url = URL.createObjectURL(blob);
-        setPreviewMedia({ type: category, title: cleanName, url: url });
-      }
-      else {
+        setPreviewMedia({ type: mediaType, title: cleanName, url: url });
+      } else {
         const blob = new Blob([decryptedBuffer]);
         const url = URL.createObjectURL(blob);
         setPreviewDoc({ title: cleanName, url: url, type: 'generic', size: decryptedBuffer.byteLength });
@@ -7168,7 +7117,7 @@ const Dashboard = () => {
                 <span className="text-slate-400 shrink-0">({formatBytes(duplicateModalData.existingDup.size)})</span>
               </div>
               <p className="text-[11px] text-amber-700 dark:text-amber-300">
-                💡 Kya aap ise replace karna chahte hain? Replace karne se purani copy remove ho jayegi aur aapki free storage waste nahi hogi.
+                Tip: Kya aap ise replace karna chahte hain? Replace karne se purani copy remove ho jayegi aur aapki free storage waste nahi hogi.
               </p>
             </div>
 

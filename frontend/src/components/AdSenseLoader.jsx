@@ -3,8 +3,9 @@ import { useLocation } from 'react-router-dom';
 
 /**
  * AdSenseLoader Component
- * Dynamically injects Google AdSense script strictly on public pages.
- * AdSense policy requires script exclusion on private/authenticated screens (e.g. /dashboard, /admin).
+ * Dynamically injects Google AdSense script strictly on public content pages.
+ * AdSense policy requires script exclusion on private/authenticated/login screens
+ * (e.g. /dashboard, /admin, /login, /register) that lack publisher content.
  */
 const PUBLIC_PATHS = [
   '/',
@@ -14,8 +15,8 @@ const PUBLIC_PATHS = [
   '/terms',
   '/disclaimer',
   '/acceptable-use-policy',
-  '/aup',
   '/blog',
+  '/compiler',
 ];
 
 const ADSENSE_CLIENT_ID = 'ca-pub-4885884049874914';
@@ -32,7 +33,6 @@ const AdSenseLoader = () => {
       return;
     }
 
-    // Check if script is already present
     const existingScript = document.querySelector(
       `script[src*="pagead2.googlesyndication.com"]`
     );
