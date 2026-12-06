@@ -1,5 +1,53 @@
 export const BLOG_POSTS = [
   {
+    id: '16',
+    slug: 'prepare-and-check-a-lab-practical-submission-pdf',
+    title: 'How to Build and Check a Lab Practical Submission PDF',
+    subtitle: 'Turn a program and its output into a report, append the required pages, then check the PDF a grader will open.',
+    category: 'Guides & Tutorials',
+    date: 'December 06, 2026',
+    readTime: '4 min read',
+    author: 'Home to Lab',
+    authorType: 'Organization',
+    authorRole: 'CloudVault guides',
+    summary: 'A worked example for a four-number averaging practical, with expected outputs and a page-by-page checklist for the PDF you actually submit.',
+    content: `
+      A lab report can appear complete in the editor and still be missing an output screenshot or contain pages in the wrong order. Use this workflow to build a submission and catch those mistakes in the exported file. Start with your department’s instructions for section order, file naming, and any signed sheets.
+
+      ## Write an aim you can test
+
+      For a sample averaging program, the aim is “Read four signed integers and display their arithmetic mean to two decimal places.” An algorithm that matches this aim reads four values, accumulates their sum in a type wide enough for the permitted input range, divides by a floating-point 4.0, and formats the result. If your code divides one integer by another, casting the truncated result afterwards cannot recover the fraction.
+
+      | Input | Expected printed mean | What this checks |
+      | --- | --- | --- |
+      | 2 4 6 8 | 5.00 | Ordinary input and two decimal places |
+      | 1 2 3 5 | 2.75 | Fractional result survives division |
+      | -6 -4 2 4 | -1.00 | Negative values affect the total correctly |
+      | 0 0 0 0 | 0.00 | All-zero input |
+
+      Run the same program you plan to submit. Capture a screenshot that shows the input and its corresponding output together, with enough contrast to read after printing. The fractional case makes good evidence because a program using integer division would show 2.00. Keep a copy of the source file alongside the report in case the submission portal asks for both.
+
+      ## Generate the report and check the page breaks
+
+      Open the [Lab Practical Report Maker](/lab-report). You can use Load Sample C++ Practical to see how the form is organized, then replace the sample text and student details with your work. Enter the aim, algorithm, and source code. Attach your output screenshot and give it a caption that identifies the test, such as “Fractional case: expected and observed 2.75.”
+
+      Generate the A4 PDF and open the downloaded file in a PDF reader. Check that a long line of code still makes sense when it wraps and that every screenshot can be read at normal zoom. Read the last page to confirm the conclusion describes the output you observed. The built-in PDF fonts may replace characters they cannot display, so inspect any symbols, formulas, or non-Latin text you used.
+
+      ## Append supporting pages in the required order
+
+      If your instructor asks for a signed cover sheet, rubric, or scanned observation sheet, use [PDF Studio](/pdf-tools). Convert image scans to PDF first if needed. Use Merge PDF, arrange the inputs in the required order, and compare the page previews before merging. For example, a one-page cover, a three-page report, and a one-page rubric should produce five pages. Submit the merged file instead of the original three-page report.
+
+      ## Verify the actual upload
+
+      - Check that the filename includes the roll number and practical number if the portal requires them.
+      - Reopen the final file and confirm the first and last pages are the expected ones.
+      - Zoom in on each output image and compare it against the test values in the report.
+      - Use the portal’s preview or download the uploaded copy when available. A successful upload message confirms transfer, while the preview helps catch a wrong-file selection.
+
+      If you need to move the final PDF to a lab PC, the [Home to Lab transfer page](/) can issue a temporary access code. Use it only when your department allows external transfer of the material, and keep the original file until the submission is confirmed.
+    `
+  },
+  {
     id: '1',
     slug: 'how-to-transfer-files-safely-home-college-lab',
     title: 'How to Transfer Files Safely Between Home and College Lab',

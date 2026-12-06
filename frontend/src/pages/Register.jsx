@@ -147,9 +147,9 @@ const Register = () => {
             </Link>
           </div>
 
-          <h2 className="text-base sm:text-lg font-bold font-display text-center text-slate-800 mb-0.5">
+          <h1 className="text-base sm:text-lg font-bold font-display text-center text-slate-800 mb-0.5">
             Create Student Account
-          </h2>
+          </h1>
           <p className="text-[11px] text-slate-500 text-center mb-3">
             Set up a temporary personal cloud bridge for your college files.
           </p>

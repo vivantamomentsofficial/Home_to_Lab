@@ -9,11 +9,10 @@ const __dirname = path.dirname(__filename);
 const DOMAIN = 'https://www.hometolab.in';
 
 function formatDateToISO(dateStr) {
-  if (!dateStr) return new Date().toISOString().split('T')[0];
+  if (!dateStr) return null;
   const parsed = new Date(dateStr);
   if (isNaN(parsed.getTime())) {
-    if (/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return dateStr;
-    return new Date().toISOString().split('T')[0];
+    return null;
   }
   return parsed.toISOString().split('T')[0];
 }
@@ -33,15 +32,12 @@ const staticRoutes = [
   { path: '/image-tools', priority: '0.9', changefreq: 'weekly' },
 ];
 
-const todayISO = new Date().toISOString().split('T')[0];
-
 let xml = `<?xml version="1.0" encoding="UTF-8"?>\n`;
 xml += `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n`;
 
 for (const route of staticRoutes) {
   xml += `  <url>\n`;
   xml += `    <loc>${DOMAIN}${route.path}</loc>\n`;
-  xml += `    <lastmod>${todayISO}</lastmod>\n`;
   xml += `    <changefreq>${route.changefreq}</changefreq>\n`;
   xml += `    <priority>${route.priority}</priority>\n`;
   xml += `  </url>\n`;
@@ -51,7 +47,7 @@ for (const post of BLOG_POSTS) {
   const postDate = formatDateToISO(post.date);
   xml += `  <url>\n`;
   xml += `    <loc>${DOMAIN}/blog/${post.slug}</loc>\n`;
-  xml += `    <lastmod>${postDate}</lastmod>\n`;
+  if (postDate) xml += `    <lastmod>${postDate}</lastmod>\n`;
   xml += `    <changefreq>monthly</changefreq>\n`;
   xml += `    <priority>0.7</priority>\n`;
   xml += `  </url>\n`;

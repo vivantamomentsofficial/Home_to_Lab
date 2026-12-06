@@ -105,9 +105,9 @@ const AdminLogin = () => {
           </div>
         </div>
 
-        <h2 className="text-base font-bold font-display text-center text-slate-800 dark:text-slate-100 mb-1">
+        <h1 className="text-base font-bold font-display text-center text-slate-800 dark:text-slate-100 mb-1">
           Super Admin Credentials
-        </h2>
+        </h1>
         <p className="text-xs text-slate-500 dark:text-slate-400 text-center mb-6 leading-relaxed">
           Authorized personnel only. Please verify your administrative access key.
         </p>

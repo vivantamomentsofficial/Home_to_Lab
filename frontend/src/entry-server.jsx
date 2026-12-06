@@ -18,6 +18,7 @@ import OneCompilerStudio from './pages/OneCompilerStudio';
 import PdfTools from './pages/PdfTools';
 import LabReportMaker from './pages/LabReportMaker';
 import ImageTools from './pages/ImageTools';
+import NotFound from './pages/NotFound';
 
 export function renderRoute(url) {
   const seoCollector = {};
@@ -42,6 +43,7 @@ export function renderRoute(url) {
                 <Route path="/pdf-tools" element={<PdfTools />} />
                 <Route path="/lab-report" element={<LabReportMaker />} />
                 <Route path="/image-tools" element={<ImageTools />} />
+                <Route path="*" element={<NotFound />} />
               </Routes>
             </ToastProvider>
           </ThemeProvider>

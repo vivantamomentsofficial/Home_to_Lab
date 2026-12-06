@@ -1,26 +1,5 @@
 # Robots.txt for CloudVault (Home to Lab)
 User-agent: *
-Allow: /
-Allow: /about
-Allow: /contact
-Allow: /privacy-policy
-Allow: /terms
-Allow: /disclaimer
-Allow: /acceptable-use-policy
-Allow: /blog
-Allow: /compiler
-Allow: /pdf-tools
-Allow: /lab-report
-Allow: /image-tools
-Disallow: /dashboard
-Disallow: /admin
-Disallow: /admin/login
 Disallow: /api/
-
-User-agent: Mediapartners-Google
-Allow: /
-
-User-agent: Googlebot
-Allow: /
 
 Sitemap: https://www.hometolab.in/sitemap.xml

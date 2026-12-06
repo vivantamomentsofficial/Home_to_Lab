@@ -86,8 +86,8 @@ const SEO = ({ title, description, canonical, keywords, jsonLd, robots }) => {
     if (twitterUrl) twitterUrl.content = currentUrl;
 
     // JSON-LD Structured Data
+    let scriptTag = document.querySelector('script[data-seo-jsonld="true"]');
     if (jsonLd) {
-      let scriptTag = document.querySelector('script[data-seo-jsonld="true"]');
       if (!scriptTag) {
         scriptTag = document.createElement('script');
         scriptTag.type = 'application/ld+json';
@@ -95,6 +95,8 @@ const SEO = ({ title, description, canonical, keywords, jsonLd, robots }) => {
         document.head.appendChild(scriptTag);
       }
       scriptTag.textContent = JSON.stringify(jsonLd);
+    } else {
+      scriptTag?.remove();
     }
   }, [title, description, canonical, keywords, jsonLd, robots]);
 

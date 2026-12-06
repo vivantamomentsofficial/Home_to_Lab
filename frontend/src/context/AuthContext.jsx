@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { createClient } from '@supabase/supabase-js';
+import { readRecoveryCallback } from '../utils/passwordRecovery';
 
 const AuthContext = createContext({
   user: null,
@@ -24,6 +25,9 @@ export const AuthProvider = ({ children }) => {
   const [loading, setLoading] = useState(true);
   const [config, setConfig] = useState(null);
   const [needsSetup, setNeedsSetup] = useState(false);
+  const [recoveryStatus, setRecoveryStatus] = useState(() =>
+    typeof window === 'undefined' ? null : readRecoveryCallback(window.location)
+  );
 
   // Helper to ensure Supabase client is ALWAYS available even if called before state update
   const getOrInitSupabase = () => {
@@ -94,6 +98,7 @@ export const AuthProvider = ({ children }) => {
       }
 
       try {
+        if (cancelled) return;
         const isSessionOnly = sessionStorage.getItem('CLOUDVAULT_SESSION_PERSIST') === 'session_only';
         const clientOptions = {
           auth: {
@@ -106,24 +111,18 @@ export const AuthProvider = ({ children }) => {
         setSupabase(client);
         setConfig({ supabaseUrl: url, supabaseAnonKey: key });
 
-        // Retrieve initial session safely
-        let initialSession = null;
-        try {
-          const sessionRes = await client.auth.getSession();
-          initialSession = sessionRes?.data?.session || null;
-        } catch (sErr) {
-          console.warn('Initial session fetch warning:', sErr);
-        }
-
-        if (cancelled) return;
-        setSession(initialSession);
-        setUser(initialSession?.user || null);
-
         // Listen for Auth changes
         const { data: { subscription: authSubscription } } = client.auth.onAuthStateChange(async (event, newSession) => {
           if (cancelled) return;
           setSession(newSession);
           setUser(newSession?.user || null);
+
+          if (event === 'PASSWORD_RECOVERY' && newSession) {
+            setRecoveryStatus((status) => status === 'pending' ? 'ready' : status);
+          }
+          if (event === 'SIGNED_OUT') {
+            setRecoveryStatus((status) => status === 'ready' ? null : status);
+          }
 
           const apiUrl = import.meta.env.VITE_API_URL || '';
 
@@ -215,9 +214,21 @@ export const AuthProvider = ({ children }) => {
         });
 
         subscription = authSubscription;
+        const { error: initializationError } = await client.auth.initialize();
+        if (cancelled) return;
+        const { data: sessionData } = await client.auth.getSession();
+        if (cancelled) return;
+        setSession(sessionData?.session || null);
+        setUser(sessionData?.session?.user || null);
+        if (initializationError || !sessionData?.session) {
+          setRecoveryStatus((status) => status === 'pending' ? 'invalid' : status);
+        }
       } catch (err) {
         console.error('Supabase initialization failed:', err);
-        if (!cancelled) setNeedsSetup(true);
+        if (!cancelled) {
+          setRecoveryStatus((status) => status === 'pending' ? 'invalid' : status);
+          setNeedsSetup(true);
+        }
       } finally {
         if (!cancelled) setLoading(false);
       }
@@ -356,6 +367,7 @@ export const AuthProvider = ({ children }) => {
       setUser(null);
       setSession(null);
       setLoading(false);
+      setRecoveryStatus((status) => status === 'ready' ? null : status);
       try {
         localStorage.removeItem('sb-gxccllaqtdiuvnrialta-auth-token');
         sessionStorage.removeItem('sb-gxccllaqtdiuvnrialta-auth-token');
@@ -392,6 +404,8 @@ export const AuthProvider = ({ children }) => {
     supabase,
     config,
     needsSetup,
+    recoveryStatus,
+    clearRecovery: () => setRecoveryStatus(null),
     login,
     register,
     logout,

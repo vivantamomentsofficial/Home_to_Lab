@@ -10,7 +10,7 @@ const frontendRoot = path.resolve(__dirname, '..');
 const distDir = path.resolve(frontendRoot, 'dist');
 const ssrOutDir = path.resolve(frontendRoot, 'dist-ssr');
 
-const ADSENSE_SCRIPT = `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4885884049874914" crossorigin="anonymous"></script>`;
+const APP_ROUTES = ['/login', '/register', '/dashboard', '/admin', '/admin/login'];
 
 function escapeHtmlAttr(value = '') {
   return String(value)
@@ -27,13 +27,8 @@ function escapeHtmlText(value = '') {
     .replace(/>/g, '&gt;');
 }
 
-function applySeoToHtml(template, seo, appHtml, includeAdsense) {
+function applySeoToHtml(template, seo, appHtml, isHome = false) {
   let out = template;
-
-  out = out.replace(
-    '<!--ADSENSE_SCRIPT_PLACEHOLDER-->',
-    includeAdsense ? ADSENSE_SCRIPT : ''
-  );
 
   if (seo.title) {
     const safeTitle = escapeHtmlText(seo.title);
@@ -95,13 +90,18 @@ function applySeoToHtml(template, seo, appHtml, includeAdsense) {
       /<meta name="twitter:url" content="[^"]*"\s*\/>/,
       `<meta name="twitter:url" content="${safeCanon}" />`
     );
+  } else if (!isHome) {
+    out = out.replace(/<link rel="canonical" href="[^"]*"\s*\/>/, '');
+    out = out.replace(/<meta (?:property="og:url"|name="twitter:url") content="[^"]*"\s*\/>/g, '');
   }
 
-  if (seo.jsonLd) {
-    const jsonString = JSON.stringify(seo.jsonLd).replace(/<\/script/gi, '<\\/script');
+  if (seo.jsonLd || !isHome) {
+    const structuredData = seo.jsonLd
+      ? `<script type="application/ld+json" data-seo-jsonld="true">${JSON.stringify(seo.jsonLd).replace(/</g, '\\u003c')}</script>`
+      : '';
     out = out.replace(
       /<script type="application\/ld\+json" data-seo-jsonld="true">[\s\S]*?<\/script>/,
-      `<script type="application/ld+json" data-seo-jsonld="true">${jsonString}</script>`
+      () => structuredData
     );
   }
 
@@ -127,14 +127,16 @@ async function runPrerender() {
   const templatePath = path.resolve(distDir, 'index.html');
   const templateHtml = fs.readFileSync(templatePath, 'utf8');
 
-  // 1. Write non-AdSense app shell for private/auth routes (/login, /register, /dashboard, /admin)
   const appShellHtml = applySeoToHtml(
     templateHtml,
-    { robots: 'noindex, nofollow' },
-    null,
-    false
+    { title: 'CloudVault | Home to Lab', robots: 'noindex, nofollow' },
+    null
   );
-  fs.writeFileSync(path.resolve(distDir, 'app.html'), appShellHtml, 'utf8');
+  for (const route of APP_ROUTES) {
+    const targetDir = path.join(distDir, route.slice(1));
+    fs.mkdirSync(targetDir, { recursive: true });
+    fs.writeFileSync(path.join(targetDir, 'index.html'), appShellHtml, 'utf8');
+  }
 
   // 2. Load compiled SSR bundle
   const ssrEntryFile = fs.readdirSync(ssrOutDir).find((f) => f.endsWith('.js') || f.endsWith('.mjs'));
@@ -162,7 +164,7 @@ async function runPrerender() {
 
   for (const route of routes) {
     const { html, seo } = renderRoute(route);
-    const renderedHtml = applySeoToHtml(templateHtml, seo, html, true);
+    const renderedHtml = applySeoToHtml(templateHtml, seo, html, route === '/');
 
     const targetPath =
       route === '/'
@@ -173,9 +175,12 @@ async function runPrerender() {
     fs.writeFileSync(targetPath, renderedHtml, 'utf8');
   }
 
+  const notFound = renderRoute('/404');
+  fs.writeFileSync(path.join(distDir, '404.html'), applySeoToHtml(templateHtml, notFound.seo, notFound.html), 'utf8');
+
   // 3. Clean up temporary SSR directory
   fs.rmSync(ssrOutDir, { recursive: true, force: true });
-  console.log(`[Prerender] Successfully prerendered ${routes.length} public routes + app.html shell.`);
+  console.log(`[Prerender] Built ${routes.length} public pages, ${APP_ROUTES.length} app entry points, and a 404 page.`);
 }
 
 runPrerender().catch((err) => {

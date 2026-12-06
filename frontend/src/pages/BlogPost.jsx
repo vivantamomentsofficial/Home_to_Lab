@@ -6,6 +6,7 @@ import { useToast } from '../context/ToastContext';
 import PublicNavbar from '../components/PublicNavbar';
 import PublicFooter from '../components/PublicFooter';
 import SEO from '../components/SEO';
+import NotFound from './NotFound';
 
 /**
  * Safely renders inline markdown: **bold**, *italic*, `code`, and [label](url).
@@ -278,25 +279,7 @@ const BlogPost = () => {
   };
 
   if (!post) {
-    return (
-      <div className="min-h-screen flex flex-col bg-brand-bg-light dark:bg-brand-bg-dark text-slate-800 dark:text-slate-100">
-        <SEO
-          title="Guide Not Found | Hometolab.in"
-          description="The requested guide could not be found."
-          canonical="https://www.hometolab.in/blog"
-          robots="noindex, follow"
-        />
-        <PublicNavbar />
-        <div className="flex-1 flex flex-col items-center justify-center p-6 text-center pt-32">
-          <h1 className="text-2xl font-bold font-display text-slate-900 dark:text-white mb-2">Guide Not Found</h1>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mb-6">The article you are looking for does not exist or may have moved.</p>
-          <Link to="/blog" className="btn-primary py-2 px-4 text-xs font-bold inline-flex items-center gap-1.5">
-            <ArrowLeft className="w-3.5 h-3.5" /> Back to Guides
-          </Link>
-        </div>
-        <PublicFooter />
-      </div>
-    );
+    return <NotFound guide />;
   }
 
   const relatedPosts = BLOG_POSTS.filter(p => p.slug !== slug).slice(0, 2);
@@ -307,7 +290,7 @@ const BlogPost = () => {
     'headline': post.title,
     'description': post.summary || post.subtitle,
     'author': {
-      '@type': 'Person',
+      '@type': post.authorType || 'Person',
       'name': post.author,
       'url': 'https://www.hometolab.in/about'
     },

@@ -7,7 +7,8 @@ import PWAInstallBanner from './components/PWAInstallBanner';
 import OfflineBanner from './components/OfflineBanner';
 
 import CookieConsentBanner from './components/CookieConsentBanner';
-import AdSenseLoader from './components/AdSenseLoader';
+import NotFound from './pages/NotFound';
+import SEO from './components/SEO';
 import CommandPalette from './components/CommandPalette';
 import GlobalDropzone from './components/GlobalDropzone';
 
@@ -71,7 +72,12 @@ const ProtectedRoute = ({ children }) => {
     return <Navigate to="/" replace />;
   }
 
-  return children;
+  return (
+    <>
+      <SEO title="Dashboard | CloudVault" robots="noindex, nofollow" />
+      {children}
+    </>
+  );
 };
 
 // Route Guard to verify Super Admin status
@@ -90,7 +96,12 @@ const AdminRoute = ({ children }) => {
     return <Navigate to="/dashboard" replace />;
   }
 
-  return children;
+  return (
+    <>
+      <SEO title="Administration | CloudVault" robots="noindex, nofollow" />
+      {children}
+    </>
+  );
 };
 
 const AppContent = () => {
@@ -181,7 +192,6 @@ const AppContent = () => {
     <>
       <CommandPalette />
       <GlobalDropzone />
-      <AdSenseLoader />
       <React.Suspense fallback={<LoadingFallback />}>
         <Routes>
           <Route path="/" element={<Home />} />
@@ -218,7 +228,7 @@ const AppContent = () => {
             }
           />
           <Route path="/admin/login" element={<AdminLogin />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </React.Suspense>
       <PWAInstallBanner />

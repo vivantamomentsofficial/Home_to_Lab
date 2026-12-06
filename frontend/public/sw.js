@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cloudvault-v12-cache';
+const CACHE_NAME = 'cloudvault-v13-cache';
 const STATIC_ASSETS = [
   '/manifest.json',
   '/fonts/InstagramSans-Regular.woff',
@@ -25,14 +25,10 @@ self.addEventListener('install', (e) => {
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(
-        keys.map((key) => {
-          if (key !== CACHE_NAME) return caches.delete(key);
-        })
-      )
-    )
+      Promise.all(keys.filter((key) => key.startsWith('cloudvault-') && key !== CACHE_NAME)
+        .map((key) => caches.delete(key)))
+    ).then(() => self.clients.claim())
   );
-  self.clients.claim();
 });
 
 // ─── Fetch: Network-first with cache fallback ──────────────────────
@@ -41,32 +37,23 @@ self.addEventListener('fetch', (e) => {
 
   const url = new URL(e.request.url);
 
-  // Skip external APIs, AdSense, hCaptcha & Ahrefs analytics - never cache these in SW fetch interceptor
-  const skipOrigins = ['supabase.co', 'onrender.com', 'hcaptcha.com', 'ahrefs.com', 'cloudflare.com', 'emailjs.com', 'ipify.org', 'googleapis.com', 'gstatic.com', 'cdnfonts.com', 'googlesyndication.com', 'doubleclick.net', 'googleadservices.com', 'google.com', 'adtrafficquality.google', 'ampproject.org'];
-  if (skipOrigins.some((o) => url.hostname.includes(o))) return;
+  if (url.origin !== self.location.origin || url.search) return;
+  if (/^\/(api|admin|dashboard|login|register)(\/|$)/i.test(url.pathname)) return;
 
   e.respondWith(
     fetch(e.request)
-      .then((networkRes) => {
-        // Clone and cache successful response
-        if (networkRes && networkRes.status === 200) {
-          const resClone = networkRes.clone();
-          caches.open(CACHE_NAME).then((cache) => {
-            cache.put(e.request, resClone);
-          });
+      .then(async (networkRes) => {
+        if (networkRes.status === 200 && !networkRes.redirected) {
+          await caches.open(CACHE_NAME)
+            .then((cache) => cache.put(e.request, networkRes.clone()))
+            .catch(() => {});
         }
         return networkRes;
       })
       .catch(() => {
-        // Offline fallback: return from cache or app shell
-        return caches.match(e.request).then((cached) => {
-          if (cached) return cached;
-          // For navigation requests, serve the app shell
-          if (e.request.mode === 'navigate') {
-            return caches.match('/index.html');
-          }
-          return new Response('Offline', { status: 503, statusText: 'Service Unavailable' });
-        });
+        return caches.match(e.request, { cacheName: CACHE_NAME }).then((cached) =>
+          cached || new Response('You are offline. Reconnect to open this page.', { status: 503 })
+        );
       })
   );
 });

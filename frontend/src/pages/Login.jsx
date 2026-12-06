@@ -9,7 +9,7 @@ import AnimatedBackground from '../components/AnimatedBackground';
 import SEO from '../components/SEO';
 
 const Login = () => {
-  const { login, supabase, user } = useAuth();
+  const { login, logout, supabase, user, recoveryStatus, clearRecovery } = useAuth();
   const { theme, toggleTheme } = useTheme();
   const { showToast } = useToast();
   const navigate = useNavigate();
@@ -30,7 +30,6 @@ const Login = () => {
   const [suspensionError, setSuspensionError] = useState(null);
 
   // New password input states during recovery
-  const [isRecovering, setIsRecovering] = useState(false);
   const [newPassword, setNewPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [recoveryLoading, setRecoveryLoading] = useState(false);
@@ -41,14 +40,14 @@ const Login = () => {
 
   // Redirect logged in sessions
   useEffect(() => {
-    if (user) {
+    if (user && !recoveryStatus && !isForgotPassword) {
       if (user.email === 'aayushparekh26@gmail.com') {
         navigate('/admin');
       } else {
         navigate('/dashboard');
       }
     }
-  }, [user, navigate]);
+  }, [user, recoveryStatus, isForgotPassword, navigate]);
 
   // Capture timeout/suspension reason
   useEffect(() => {
@@ -59,25 +58,6 @@ const Login = () => {
       setSuspensionError('Your account has been suspended by the administrator.');
     }
   }, [searchParams, showToast]);
-
-  // Handle password recovery check
-  useEffect(() => {
-    let subscription = null;
-    if (supabase) {
-      const { data } = supabase.auth.onAuthStateChange((event) => {
-        if (event === 'PASSWORD_RECOVERY') {
-          setIsRecovering(true);
-        }
-      });
-      subscription = data.subscription;
-    }
-
-    return () => {
-      if (subscription) {
-        subscription.unsubscribe();
-      }
-    };
-  }, [supabase]);
 
   // Failed attempts and lockout state
   const [lockoutTimeLeft, setLockoutTimeLeft] = useState(() => {
@@ -210,6 +190,7 @@ const Login = () => {
   // Save new password handler
   const handleNewPasswordSubmit = async (e) => {
     e.preventDefault();
+    if (recoveryStatus !== 'ready' || !supabase) return;
     if (newPassword.length < 6) {
       showToast('Password must be at least 6 characters.', 'warning');
       return;
@@ -223,9 +204,9 @@ const Login = () => {
     try {
       const { error } = await supabase.auth.updateUser({ password: newPassword });
       if (error) throw error;
+      await logout();
       showToast('Password updated successfully! Sign in using your new password.', 'success');
-      setIsRecovering(false);
-      navigate('/login');
+      navigate('/login', { replace: true });
     } catch (err) {
       console.error(err);
       showToast(err.message || 'Failed to update password.', 'danger');
@@ -278,9 +259,9 @@ const Login = () => {
                 <ShieldAlert className="w-10 h-10 stroke-[2.5]" />
               </div>
             </div>
-            <h2 className="text-xl font-bold font-display text-slate-800 dark:text-white mb-3">
+            <h1 className="text-xl font-bold font-display text-slate-800 dark:text-white mb-3">
               Account Suspended
-            </h2>
+            </h1>
             <p className="text-xs text-slate-500 dark:text-slate-400 mb-6 leading-relaxed">
               {suspensionError} You no longer have access to CloudVault. 
               If you believe this is a mistake or wish to request reactivation, please contact support.
@@ -304,12 +285,30 @@ const Login = () => {
               </button>
             </div>
           </div>
-        ) : isRecovering ? (
+        ) : recoveryStatus === 'pending' ? (
+          <p role="status" className="text-sm text-center">Checking your password reset link…</p>
+        ) : recoveryStatus === 'invalid' ? (
+          <div className="space-y-4">
+            <h1 className="text-xl font-bold font-display">Email link unavailable</h1>
+            <p className="text-sm">This link may have expired or already been used. You can request a fresh password reset link.</p>
+            <button
+              type="button"
+              className="w-full btn-primary h-12"
+              onClick={() => {
+                navigate('/login', { replace: true });
+                setIsForgotPassword(true);
+                clearRecovery();
+              }}
+            >
+              Request a new reset link
+            </button>
+          </div>
+        ) : recoveryStatus === 'ready' ? (
           // Update Password Card (triggered by PASSWORD_RECOVERY event)
           <div>
-            <h2 className="text-xl font-bold font-display text-center text-slate-800 dark:text-white mb-2">
+            <h1 className="text-xl font-bold font-display text-center text-slate-800 dark:text-white mb-2">
               Reset Password
-            </h2>
+            </h1>
             <p className="text-xs text-slate-500 dark:text-slate-400 text-center mb-6">
               Enter a new secure password for your account.
             </p>
@@ -359,9 +358,9 @@ const Login = () => {
             >
               <ArrowLeft className="w-3.5 h-3.5" /> Back to Sign In
             </button>
-            <h2 className="text-xl font-bold font-display text-slate-800 dark:text-white mb-2">
+            <h1 className="text-xl font-bold font-display text-slate-800 dark:text-white mb-2">
               Forgot Password?
-            </h2>
+            </h1>
             <p className="text-xs text-slate-500 dark:text-slate-400 mb-6 leading-relaxed">
               Enter your registered email address and we'll send you a password reset recovery link.
             </p>
@@ -431,9 +430,9 @@ const Login = () => {
         ) : (
           // Normal Login Form
           <div>
-            <h2 className="text-xl font-bold font-display text-center text-slate-800 dark:text-white mb-2">
+            <h1 className="text-xl font-bold font-display text-center text-slate-800 dark:text-white mb-2">
               Sign In to Vault
-            </h2>
+            </h1>
             <p className="text-xs text-slate-500 dark:text-slate-400 text-center mb-6">
               Enter your account credentials to access your personal workspace.
             </p>

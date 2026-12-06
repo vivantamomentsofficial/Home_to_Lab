@@ -8,6 +8,12 @@ import { ThemeProvider } from './context/ThemeContext';
 import { ToastProvider } from './context/ToastContext';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/react';
+import { readRecoveryCallback } from './utils/passwordRecovery';
+
+const { pathname, search, hash } = window.location;
+if (pathname === '/' && readRecoveryCallback(window.location)) {
+  window.history.replaceState(window.history.state, '', `/login${search}${hash}`);
+}
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
